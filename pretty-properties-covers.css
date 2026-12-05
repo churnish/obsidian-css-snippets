@@ -1,0 +1,76 @@
+/* Pretty Properties: Cover tweaks — stacked cover placement in page preview and narrow notes, note image corner radius, max height without cropping */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
+/* Stacked layout: In page preview and in notes narrower than plugin's own 600px stacking threshold, left cover sits above Properties and right cover below them. Plugin stacks both above, and keeps page preview in two columns. Page preview width reads --cover-max-width-popover, which plugin writes from its page preview cover width setting. Extra .popover class outranks plugin's .hover-popover column rules without !important */
+.popover.hover-popover .metadata-container.has-cover:is(.left, .right) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.popover.hover-popover
+  .metadata-container.has-cover
+  .pp-cover:is(.left, .right) {
+  grid-column: 1;
+  grid-row: auto;
+  max-height: var(--cover-max-height-top-bottom);
+  margin-bottom: var(--pp-cover-gap);
+}
+
+.popover.hover-popover
+  .metadata-container.has-cover
+  .pp-cover:is(.left, .right)
+  .pp-cover-image {
+  width: min(100%, var(--cover-max-width-popover));
+  height: auto;
+}
+
+/* Right cover below Properties: grid order places it after them, and gap moves from its bottom to its top */
+.popover.hover-popover .metadata-container.has-cover .pp-cover.right {
+  order: 1;
+  margin-top: var(--pp-cover-gap);
+  margin-bottom: 0;
+}
+
+@container (width < 600px) {
+  .metadata-container.has-cover:not(.in-canvas, .in-popover) .pp-cover.right {
+    order: 1;
+    margin-top: var(--pp-cover-gap);
+    margin-bottom: 0;
+  }
+}
+
+/* Corner radius: Reads --image-radius, variable image embeds use, so covers follow any change to it. Circle cover shape keeps its 50% radius, which has higher specificity */
+.pp-cover-image {
+  border-radius: var(--image-radius);
+}
+
+/* Max height: CSS cannot read element's own width, so cap comes from width plugin gives image: its cover column width, narrowed in page preview and Canvas by their own max width settings. Cap is --pp-cover-max-height-ratio times that width (height over width, so 3 / 2 is a 2:3 portrait image). Narrower pane or smaller image shrinks image below cap, never above it. Cap is a plain length, not a percentage: Pretty Properties' grid sizes its rows from the image's intrinsic height, which ignores percentage max heights and would leave empty space under a capped image */
+.pp-cover {
+  --pp-cover-image-width: var(--cover-column-width);
+  --pp-cover-max-height-ratio: 4 / 3;
+}
+
+.hover-popover .pp-cover {
+  --pp-cover-image-width: min(
+    var(--cover-column-width),
+    var(--cover-max-width-popover)
+  );
+}
+
+.metadata-container.in-canvas .pp-cover {
+  --pp-cover-image-width: min(
+    var(--cover-column-width),
+    var(--cover-max-width-canvas)
+  );
+}
+
+.pp-cover-image {
+  max-height: calc(
+    var(--pp-cover-image-width) * var(--pp-cover-max-height-ratio)
+  );
+}
+
+/* Contain: Capped image shrinks to fit inside its box instead of cropping. Only default shapes, since vertical, horizontal, square and circle covers crop by design through cover_shape property */
+.pp-cover:is(.initial, .initial-2, .initial-3) .pp-cover-image {
+  object-fit: contain;
+}

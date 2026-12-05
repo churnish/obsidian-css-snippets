@@ -1,0 +1,13 @@
+/* Dynamic Views helper: hide Poster fade gradient via hide-poster-fade view class */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
+/* Add hide-poster-fade to the view's CSS classes setting. Class lands on .bases-view, ancestor of .dynamic-views. Fade text colors stay as Dynamic Views sets them, so readability now depends on image alone */
+
+.hide-poster-fade
+  .dynamic-views.poster-mode-fade
+  .card.image-format-poster
+  .card-poster
+  .poster-gradient {
+  display: none;
+}
