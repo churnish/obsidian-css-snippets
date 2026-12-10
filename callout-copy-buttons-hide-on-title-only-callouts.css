@@ -1,0 +1,26 @@
+/* Callout Copy Buttons: Hide copy buttons on title-only callouts */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
+/* Obsidian renders no content element for title-only callouts, folded or not, so title last among title and content siblings marks them; of-filter ignores copy buttons */
+/* nth-last-child instead of :has() keeps style recalcs cheap on mobile */
+
+.callout
+  > .callout-title:nth-last-child(1 of .callout-title, .callout-content)
+  ~ .callout-action-buttons {
+  display: none;
+}
+
+/* Return end room Avoid overlaps snippet reserves for button: Sleek callouts read variable as title padding, default flex titles get spacer */
+.callout
+  > .callout-title:nth-last-child(1 of .callout-title, .callout-content) {
+  --callout-title-reserve-end: 0px;
+}
+
+.callout
+  > .callout-title:nth-last-child(
+    1 of .callout-title,
+    .callout-content
+  )::after {
+  display: none;
+}
