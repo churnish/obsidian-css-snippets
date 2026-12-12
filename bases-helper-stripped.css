@@ -59,9 +59,9 @@
   background: transparent !important;
 }
 
-/* Hide 'Edit block' button */
-.edit-block-button {
-  display: none !important;
+/* Hide 'Edit block' button on Bases embeds */
+.strip-base .bases-embed > .embed-actions > .edit-block-button {
+  display: none;
 }
 
 /* Remove left padding */
