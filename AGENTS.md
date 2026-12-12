@@ -49,9 +49,9 @@ ALWAYS:
 
 In comments (but not file names), ALWAYS use this exact capitalization:
 
-- Live Preview
+- Edit view
 - Source view
-- Reading view
+- Read view
 - Quick switcher
 - Command palette
 - Bases

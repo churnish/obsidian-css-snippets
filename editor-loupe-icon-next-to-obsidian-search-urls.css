@@ -6,7 +6,7 @@
 
 /* Modified: Single-tag searches skipped */
 
-/* Reading view only: Live Preview renders link without its address, so CSS cannot tell search links apart there */
+/* Read view only: Edit view keeps link address out of any attribute, so CSS cannot tell search links apart there */
 
 /* Single-tag search: query starts with tag: and link holds no space (%20) or plus; plus ends tag name in Obsidian, so query with either holds more than tag */
 /* Known gap: vault name with space in link also reads as non-tag query and keeps loupe */

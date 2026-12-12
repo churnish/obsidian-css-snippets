@@ -1,10 +1,10 @@
-/* Highlight active line with block background in Live Preview and Source view */
+/* Highlight active line with block background in Edit view */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
 /* Extracted from Baseline theme: https://github.com/aaaaalexis/obsidian-baseline | MIT License, Copyright (c) 2025 aaaaalexis */
 
-/* Reading view has no cursor, so no active line exists to highlight */
+/* Read view has no cursor, so no active line exists to highlight */
 /* Direct child of view-content: excludes note embeds and other nested editors */
 
 /* Isolate to contain negative z-index underlay within line */

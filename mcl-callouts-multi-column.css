@@ -4,7 +4,7 @@
 
 /* Extracted from MCL Multi Column by Faiz Khuzaimah: https://github.com/efemkay/obsidian-modular-css-layout | GNU General Public License v3.0 */
 
-/* Tag triggers (#mcl/...) need Contextual Typography plugin; float callouts apply in Reading view only — both previously relied on :has() */
+/* Tag triggers (#mcl/...) need Contextual Typography plugin; float callouts apply in Read view only — both previously relied on :has() */
 
 /* === README ===
 	Ver 0.10.0 (updated 2024-09-01)
@@ -506,7 +506,7 @@ div[data-callout*="blank"].callout {
 /* -- No Margin -- */
 /* issues still persists
 	   - headers font size not same
-	   - "no-margin" not fully workable in editing view due to wide-page override for Minimal theme
+	   - "no-margin" not fully workable in Edit view due to wide-page override for Minimal theme
 	*/
 div[data-callout-metadata*="no-margin"]:is(
     .cm-callout,
@@ -556,7 +556,7 @@ body {
 
 /* -- Main Code. Use media query so that floats only works when there's enough width */
 @media (min-width: 500px) {
-  /* Reading view only: Live Preview wraps each callout in .cm-embed-block, which carries no callout metadata, so floating that wrapper would need :has() */
+  /* Read view only: Edit view wraps each callout in .cm-embed-block, which carries no callout metadata, so floating that wrapper would need :has() */
   .markdown-reading-view div[data-callout-metadata*="left"].callout {
     float: left;
   }

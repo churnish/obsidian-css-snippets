@@ -1,9 +1,9 @@
-/* Fix fold chevron colliding with ordered list numbers ≥100 in Reading view */
+/* Fix fold chevron colliding with ordered list numbers ≥100 in Read view */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
 /* Fold chevron uses fixed -2.65em offset that only clears 2-digit markers */
-/* Live Preview reserves marker width dynamically, so unaffected */
+/* Edit view reserves marker width dynamically, so unaffected */
 
 .markdown-rendered .list-collapse-indicator {
   margin-inline-start: -3.1em;

@@ -9,7 +9,7 @@
 /* Omits Minimal recolor of Dataview task item hover: not table rows */
 
 /* Minimal paints hover with its private --hl1 token, which it also assigns to --text-selection, so --text-selection reproduces same color without Minimal */
-/* Resolved on body so Live Preview clearing --text-selection on table widget with selected cells cannot blank hover */
+/* Resolved on body so Edit view clearing --text-selection on table widget with selected cells cannot blank hover */
 /* Header row: addition, not in Minimal; core thead hover rule serves Markdown and Dataview tables alike, while Bases headers use own variable */
 body {
   --table-row-background-hover: var(--text-selection);

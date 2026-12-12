@@ -7,12 +7,12 @@
 /* Obsidian renders no content element for title-only callouts, folded or not, so title last among title and content siblings marks them; of-filter ignores copy buttons */
 .callout
   > .callout-title:nth-last-child(1 of .callout-title, .callout-content) {
-  /* Hide plugin's buttons only: in Live Preview, plugin moves Obsidian's edit button into same wrapper */
+  /* Hide plugin's buttons only: in Edit view, plugin moves Obsidian's edit button into same wrapper */
   & ~ .callout-action-buttons > .callout-copy-button {
     display: none;
   }
 
-  /* Outside Live Preview nothing else sits in corner, so undo button room avoid-overlaps snippet reserves; Sleek callouts snippet reads variable as title padding */
+  /* Outside Edit view nothing else sits in corner, so undo button room avoid-overlaps snippet reserves; Sleek callouts snippet reads variable as title padding */
   :not(.cm-callout) > * > .callout > & {
     --callout-title-reserve-end: 0px;
 

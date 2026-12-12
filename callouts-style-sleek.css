@@ -68,7 +68,7 @@
   padding: var(--callout-title-padding);
 }
 
-/* Image embeds in title on own line below title text in both modes; Image grid snippet already makes them flex, but only inside Reading view container, which Live Preview callouts lack */
+/* Image embeds in title on own line below title text in both modes; Image grid snippet already makes them flex, but only inside Read view container, which Edit view callouts lack */
 .callout > .callout-title .callout-title-inner .image-embed {
   display: flex;
 }

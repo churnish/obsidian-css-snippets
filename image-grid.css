@@ -1,10 +1,10 @@
-/* Arrange adjacent images into grids in Reading view */
+/* Arrange adjacent images into grids in Read view */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
 /* Adapted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
 
-/* Scope: All Reading view notes; no-img-grid cssclass opts note out, and content inside list cards never gridded so cards keep own image layout; :where() wrappers keep that exclusion from adding specificity */
+/* Scope: All Read view notes; no-img-grid cssclass opts note out, and content inside list cards never gridded so cards keep own image layout; :where() wrappers keep that exclusion from adding specificity */
 
 /* :has() limited to rules whose target depends on content it cannot see otherwise: grid container, empty paragraphs in image blocks, lone image next to grid; rules on images themselves count image-like siblings (img, image embed) with :nth-child(of) instead */
 
@@ -111,7 +111,7 @@ body {
   object-fit: var(--image-grid-fit);
   align-self: stretch;
 }
-/* Lone image next to a grid sits in an ordinary paragraph whose larger default margin wins the margin collapse, so gap between it and grid would exceed gap between grid rows; gives lone image grid gap on side facing grid. Reading view wraps each block in .el-p, so adjacency is tested on wrappers */
+/* Lone image next to a grid sits in an ordinary paragraph whose larger default margin wins the margin collapse, so gap between it and grid would exceed gap between grid rows; gives lone image grid gap on side facing grid. Read view wraps each block in .el-p, so adjacency is tested on wrappers */
 .markdown-preview-view:not(.no-img-grid)
   .markdown-preview-section
   .el-p:has(
