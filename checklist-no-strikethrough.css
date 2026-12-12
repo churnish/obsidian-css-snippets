@@ -1,5 +1,7 @@
 /* Remove strikethrough from checked checklist items in Live Preview and Reading view, set their color and sub-item color to faint, and let links inside still darken on hover */
 
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
 body {
   --checklist-done-decoration: none;
   --checklist-done-color: var(--text-faint);

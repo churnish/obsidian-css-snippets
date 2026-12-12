@@ -1,5 +1,7 @@
 /* Full-width sidebars on phone */
 
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
 /* Phone gate: See AGENTS.md Device gates */
 @media (any-pointer: coarse) and (not ((min-width: 600px) and (min-height: 600px))) {
   body.is-phone .workspace-drawer {

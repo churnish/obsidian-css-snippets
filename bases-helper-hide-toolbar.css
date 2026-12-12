@@ -1,5 +1,7 @@
 /* Bases: Hide toolbar */
 
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
 :is(
     .bases-no-toolbar,
     .bases-embed:is(

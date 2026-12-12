@@ -1,5 +1,7 @@
 /* Move right-side suggestion icons left of title in prompts, keybinds stay right, and normalize icon color to faint text color */
 
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
 /* Targets Obsidian's own suggestion markup only, so it applies to Quick switcher, Command palette and other prompts with or without Quick Switcher++ installed. Plugin-specific layout lives in quick-switcher-file-type-badge.css and desktop-quick-switcher-quick-open-hotkey-gutter.css */
 
 /* Scoped to .prompt because Obsidian reuses .suggestion-item.mod-complex outside prompts, notably in combobox suggesters such as Bases Sort and Group by property pickers, where the same markup carries different content: .suggestion-aux holds the property key (file.folder) rather than a keybind, so unwrapping and reordering it moved the key ahead of both type icon and property name */

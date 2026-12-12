@@ -1,5 +1,7 @@
 /* Quick Switcher++: Move quick-open hotkeys (⌥ 1-9) into a left gutter on desktop, and indent suggestion rows to match */
 
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
 /* Split out of quick-switcher-left-side-icons.css, which stays free of plugin dependencies: every rule below needs Quick Switcher++, either through its qsp- classes or through its --symbol-base-padding variable */
 
 /* Desktop gate: See AGENTS.md Device gates */

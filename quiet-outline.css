@@ -1,5 +1,7 @@
 /* Quiet Outline: Match native Outline appearance */
 
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
 body
   .mod-sidedock
   .workspace-leaf-content[data-type="quiet-outline"]

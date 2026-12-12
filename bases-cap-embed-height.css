@@ -1,5 +1,7 @@
 /* Cap Bases embed height, fade top/bottom edges when scrollable */
 
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
 /* Excludes view types that must not be capped: Dynamic Views Grid and Masonry and Maps ship their own embed height control, so capping them here would fight their setting and double their fade; Kanban scrolls its columns internally, so outer cap and horizontal fade fight board */
 /* Fade opacity driven by --bases-fade-top/--bases-fade-bottom, written per scroll event by Templater startup script (see startup-bases-embed-scroll-fade.md), NOT by CSS scroll-driven animations */
 /* animation-timeline/scroll-timeline on .bases-view, or on any ancestor of position: absolute card, breaks card rendering outright on Chromium AND WebKit when present from initial page load. Hosting timeline elsewhere keeps cards, but positioned pseudo-elements then never paint on WebKit/iOS despite computing correct opacity, across three separate CSS-only redesigns. Plain JS scroll listener sidesteps both failure modes */

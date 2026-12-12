@@ -1,5 +1,7 @@
 /* Vertical Tabs: Color active tab name and icon accent in zen mode */
 
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
 /* Scope to mod-root: sidebar tab headers also carry is-active */
 
 body.vt-zen-mode

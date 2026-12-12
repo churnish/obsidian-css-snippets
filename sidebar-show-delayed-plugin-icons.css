@@ -1,5 +1,7 @@
 /* Notebook Navigator + Quiet Outline + Sidebar Highlights + Strange New Worlds + Trash Explorer + Vertical Tabs: Replace sidebar tab icons, keyed by registered view type */
 
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
 /* Companion to Utility/Templates/startup-show-delayed-plugin-names.md, which relabels these same views */
 /* That script runs inside workspace.onLayoutReady, so tabs paint with wrong icons first; snippets load before workspace.initialize(), landing ahead of first paint */
 /* Labels still arrive late — no CSS selector matches on text content, and CSS cannot set text or aria-label, so relabelling stays in script */

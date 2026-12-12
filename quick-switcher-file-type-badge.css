@@ -1,5 +1,7 @@
 /* Quick Switcher++: Align file extension badge and other file icons with file name, and widen outline heading indentation */
 
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
 /* Outline mode: double heading indent per level, from plugin default 12px to 24px, so nesting depth reads at a glance */
 /* Scoped to .modal-container .prompt rather than :root: plugin declares both variables at :root too, identical specificity, so an unscoped override would depend on snippet-vs-plugin stylesheet order */
 /* Only --symbol-indent-padding set; --symbol-base-padding (plugin default 0px) stays untouched, since doubling zero shifts nothing and a non-zero base would indent top-level headings too */

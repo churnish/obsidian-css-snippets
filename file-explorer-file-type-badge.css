@@ -1,5 +1,7 @@
 /* Move file extension tag left of file name, adopt Dynamic Views' filled badge style, and replace Canvas/Base/PDF badges with Lucide icons in file explorer */
 
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
 .nav-file-tag {
   order: -1;
   margin-inline-start: 0 !important;

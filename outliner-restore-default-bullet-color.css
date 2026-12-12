@@ -1,4 +1,7 @@
 /* obsidian-outliner recolors bullet markers via .outliner-plugin-better-lists .list-bullet::after; this restores Obsidian's default marker color/size */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
 .outliner-plugin-better-lists .list-bullet::after {
   width: var(--list-bullet-size);
   height: var(--list-bullet-size);

@@ -1,5 +1,7 @@
 /* Force HDR images to SDR */
 
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
 body {
   dynamic-range-limit: standard;
 }

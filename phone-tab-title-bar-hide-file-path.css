@@ -1,5 +1,7 @@
 /* Hide breadcrumb trail in tab title bar */
 
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
 /* Phone gate: See AGENTS.md Device gates */
 @media (any-pointer: coarse) and (not ((min-width: 600px) and (min-height: 600px))) {
   body.is-phone .view-header-title-parent {
