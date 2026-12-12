@@ -1,0 +1,6 @@
+/* Notebook Navigator: drop the shadow under the floating toolbar at the bottom of the list pane, keeping the glass outline. */
+.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars
+  .nn-list-pane
+  .nn-pane-bottom-toolbar {
+  --nn-ios-toolbar-glass-shadow: 0 0 0 2px var(--nn-ios-toolbar-glass-outline);
+}
