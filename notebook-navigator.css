@@ -589,3 +589,10 @@ body {
   background-color: var(--nav-item-background-hover);
   border-radius: var(--nn-file-item-border-radius);
 }
+
+/* Floating toolbar: list pane drops glass drop shadow, which pane bottom edge clips into flat gray band; glass outline kept */
+.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars
+  .nn-list-pane
+  .nn-pane-bottom-toolbar {
+  --nn-ios-toolbar-glass-shadow: 0 0 0 2px var(--nn-ios-toolbar-glass-outline);
+}
