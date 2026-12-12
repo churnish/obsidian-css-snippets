@@ -1,4 +1,8 @@
-/* Notebook Navigator: drop the shadow under the floating toolbar at the bottom of the list pane, keeping the glass outline. */
+/* Notebook Navigator: Hide shadow at bottom of list pane */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
+/* Drop floating toolbar drop shadow, keep glass outline */
 .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars
   .nn-list-pane
   .nn-pane-bottom-toolbar {
