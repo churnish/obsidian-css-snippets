@@ -40,7 +40,7 @@ ALWAYS:
 	- `faulty` — prefix for broken or non-functional snippets.
 	- `device` — `desktop`, `mobile`, `phone`, or `tablet`.
 	- `target` — UI area/element (e.g., `editor`, `sidebar`, `status-bar`).
-	- `mode` — view mode or snippet type (e.g., `helper`, `reading-view`).
+	- `mode` — view mode or snippet type (e.g., `helper`, `read-view`).
 - ALL prefixes are optional.
 - Target-only and name-only file names are valid.
 - Multiple addons are permissible — order them alphabetically.
