@@ -76,8 +76,8 @@ body.theme-dark {
   --accent-l: 88% !important;
 
   /* Accent (rosewater) near-white, and default theme derives hover shades by multiplying lightness, so 88% * 1.15 clamps to pure white. Set both shades explicitly to keep links and hover states distinguishable. */
-  --color-accent-1: hsl(10, 57%, 93%);
-  --color-accent-2: hsl(10, 57%, 96%);
+  --color-accent-1: hsl(10, 57%, 93%) !important;
+  --color-accent-2: hsl(10, 57%, 96%) !important;
 
   /* Dark text on light accent, matching Minimal choice for this scheme */
   --text-on-accent: #242634 !important;
@@ -104,6 +104,13 @@ body.theme-dark {
   --color-purple-rgb: 202, 158, 230;
   --color-pink-rgb: 244, 185, 229;
 }
+
+/* Minimal renders Frappé sidebar darker than editor (#242634, crust color). Default theme ramp runs one direction only, each step sitting further from editor background and closer to text color, so values above keep sidebar on lighter side. Uncomment to restore Minimal inverted look; moves both sidebars, which default theme expects. */
+/*
+body.theme-dark {
+    --background-secondary: #242634;
+}
+*/
 
 /* Mobile gate: See AGENTS.md Device gates */
 @media (any-pointer: coarse) {
