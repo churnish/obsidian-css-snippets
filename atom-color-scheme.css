@@ -1,0 +1,112 @@
+/* Atom color scheme for default Obsidian theme */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
+/* Extracted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
+
+/* Minimal defines private token layer (--bg1, --ui1, --tx1) requiring Minimal theme install. This snippet re-expresses same colors as default theme --color-base-* ramp, documented override point for color schemes, so every semantic variable derived from ramp follows automatically. */
+
+/* Scope note, nothing below implements this: Minimal rebinds --background-secondary to primary background scoped to right split alone (body:not(.sidebar-color) .mod-right-split), so right sidebar matches editor while left stays secondary. Default theme paints both sidebars from --background-secondary and never separates them, and this snippet only sets variables at body level, so both sidebars stay secondary. */
+
+body.theme-light {
+  /* Surfaces and text, lightest to darkest */
+  --color-base-00: #fafafa;
+  --color-base-05: #f5f5f5;
+  --color-base-10: #efeff0;
+  --color-base-20: #eaeaeb;
+  --color-base-25: #e2e2e4;
+  --color-base-30: #dbdbdc;
+  --color-base-35: #d8d8d9;
+  --color-base-40: #c7c7c7;
+  --color-base-50: #a0a1a8;
+  --color-base-60: #97989c;
+  --color-base-70: #8e8e90;
+  --color-base-100: #232324;
+
+  /* !important required because Obsidian writes --accent-h/s/l as inline styles on body when custom accent set in Appearance, and inline styles outrank class selectors */
+  --accent-h: 231 !important;
+  --accent-s: 76% !important;
+  --accent-l: 62% !important;
+  --text-on-accent: white !important;
+
+  --text-selection: rgba(180, 180, 183, 0.3);
+  --text-highlight-bg: rgba(209, 154, 102, 0.35);
+  --text-highlight-bg-rgb: 209, 154, 102;
+
+  --color-red: #e45749;
+  --color-orange: #b76b02;
+  --color-yellow: #c18302;
+  --color-green: #50a150;
+  --color-cyan: #0d97b3;
+  --color-blue: #62afef;
+  --color-purple: #a626a4;
+  --color-pink: #e45749;
+
+  /* -rgb pairs deprecated as of Obsidian 1.13, but default theme still defines them, so leaving them unset would leak stock palette into anything still reading them */
+  --color-red-rgb: 228, 87, 73;
+  --color-orange-rgb: 183, 107, 2;
+  --color-yellow-rgb: 193, 131, 2;
+  --color-green-rgb: 80, 161, 80;
+  --color-cyan-rgb: 13, 151, 179;
+  --color-blue-rgb: 98, 175, 239;
+  --color-purple-rgb: 166, 38, 164;
+  --color-pink-rgb: 228, 87, 73;
+}
+
+body.theme-dark {
+  /* Surfaces and text, darkest to lightest */
+  --color-base-00: #282c34;
+  --color-base-05: #2a2f37;
+  --color-base-10: #2d3139;
+  --color-base-20: #2f343c;
+  --color-base-25: #323840;
+  --color-base-30: #363b45;
+  --color-base-35: #434956;
+  --color-base-40: #555d6d;
+  --color-base-50: #5d6370;
+  --color-base-60: #737986;
+  --color-base-70: #898f9d;
+  --color-base-100: #d8dae1;
+
+  --accent-h: 220 !important;
+  --accent-s: 86% !important;
+  --accent-l: 65% !important;
+  --text-on-accent: white !important;
+
+  --text-selection: rgba(114, 123, 141, 0.3);
+  --text-highlight-bg: rgba(209, 154, 102, 0.3);
+  --text-highlight-bg-rgb: 209, 154, 102;
+
+  --color-red: #e16d76;
+  --color-orange: #d19a66;
+  --color-yellow: #cec167;
+  --color-green: #98c379;
+  --color-cyan: #58b6c2;
+  --color-blue: #62afef;
+  --color-purple: #c678de;
+  --color-pink: #e16d76;
+
+  --color-red-rgb: 225, 109, 118;
+  --color-orange-rgb: 209, 154, 102;
+  --color-yellow-rgb: 206, 193, 103;
+  --color-green-rgb: 152, 195, 121;
+  --color-cyan-rgb: 88, 182, 194;
+  --color-blue-rgb: 98, 175, 239;
+  --color-purple-rgb: 198, 120, 222;
+  --color-pink-rgb: 225, 109, 118;
+}
+
+/* Mobile gate: See AGENTS.md Device gates */
+@media (any-pointer: coarse) {
+  /* Default theme rule .is-mobile.theme-light outranks body.theme-light and sets text to black */
+  body.is-mobile.theme-light {
+    --color-base-100: #232324;
+  }
+
+  /* Default theme rule .is-mobile.theme-dark outranks body.theme-dark and sets darkest surfaces to near black */
+  body.is-mobile.theme-dark {
+    --color-base-00: #282c34;
+    --color-base-10: #2d3139;
+    --color-base-20: #2f343c;
+  }
+}

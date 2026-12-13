@@ -1,0 +1,98 @@
+/* macOS color scheme for default Obsidian theme */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
+/* Extracted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
+
+/* Minimal defines private token layer (--bg1, --ui1, --tx1) requiring Minimal theme install. This snippet re-expresses same colors as default theme --color-base-* ramp, documented override point for color schemes, so every semantic variable derived from ramp follows automatically. */
+
+/* Scope note, nothing below implements this: Minimal rebinds --background-secondary to primary background scoped to right split alone (body:not(.sidebar-color) .mod-right-split), so right sidebar matches editor while left stays secondary. Default theme paints both sidebars from --background-secondary and never separates them, and this snippet only sets variables at body level, so both sidebars stay secondary. */
+
+body.theme-light {
+  /* Surfaces and text, lightest to darkest */
+  --color-base-00: #ffffff;
+  --color-base-05: #fafafa;
+  --color-base-10: #f5f5f5;
+  --color-base-20: #f0f0f0;
+  --color-base-25: #ececec;
+  --color-base-30: #e7e7e7;
+  --color-base-35: #d1d1d1;
+  --color-base-40: #bdbdbd;
+  --color-base-50: #b0b0b0;
+  --color-base-60: #989898;
+  --color-base-70: #808080;
+  --color-base-100: #454545;
+
+  /* !important required because Obsidian writes --accent-h/s/l as inline styles on body when custom accent set in Appearance, and inline styles outrank class selectors */
+  --accent-h: 212 !important;
+  --accent-s: 100% !important;
+  --accent-l: 50% !important;
+  --text-on-accent: white !important;
+
+  --text-selection: #b3d7ff;
+  --text-highlight-bg: rgba(255, 225, 0, 0.5);
+  --text-highlight-bg-rgb: 255, 225, 0;
+}
+
+body.theme-dark {
+  /* Surfaces and text, darkest to lightest */
+  --color-base-00: #1e1e1e;
+  --color-base-05: #212121;
+  --color-base-10: #252525;
+  --color-base-20: #282828;
+  --color-base-25: #303030;
+  --color-base-30: #373737;
+  --color-base-35: #515151;
+  --color-base-40: #595959;
+  --color-base-50: #686868;
+  --color-base-60: #7a7a7a;
+  --color-base-70: #8c8c8c;
+  --color-base-100: #dcdcdc;
+
+  --accent-h: 212 !important;
+  --accent-s: 100% !important;
+  --accent-l: 50% !important;
+  --text-on-accent: white !important;
+
+  --text-selection: rgba(98, 169, 252, 0.5);
+  --text-highlight-bg: rgba(255, 177, 80, 0.3);
+  --text-highlight-bg-rgb: 255, 177, 80;
+}
+
+/* macOS uses one set of hues for both modes */
+body.theme-light,
+body.theme-dark {
+  --color-red: #ff3b31;
+  --color-orange: #ff9502;
+  --color-yellow: #ffcc00;
+  --color-green: #2acd41;
+  --color-cyan: #02c7be;
+  --color-blue: #027aff;
+  --color-purple: #b051de;
+  --color-pink: #ff2e55;
+
+  /* -rgb pairs deprecated as of Obsidian 1.13, but default theme still defines them, so leaving them unset would leak stock palette into anything still reading them */
+  --color-red-rgb: 255, 59, 49;
+  --color-orange-rgb: 255, 149, 2;
+  --color-yellow-rgb: 255, 204, 0;
+  --color-green-rgb: 42, 205, 65;
+  --color-cyan-rgb: 2, 199, 190;
+  --color-blue-rgb: 2, 122, 255;
+  --color-purple-rgb: 176, 81, 222;
+  --color-pink-rgb: 255, 46, 85;
+}
+
+/* Mobile gate: See AGENTS.md Device gates */
+@media (any-pointer: coarse) {
+  /* Default theme rule .is-mobile.theme-light outranks body.theme-light and sets text to black */
+  body.is-mobile.theme-light {
+    --color-base-100: #454545;
+  }
+
+  /* Default theme rule .is-mobile.theme-dark outranks body.theme-dark and sets darkest surfaces to near black */
+  body.is-mobile.theme-dark {
+    --color-base-00: #1e1e1e;
+    --color-base-10: #252525;
+    --color-base-20: #282828;
+  }
+}

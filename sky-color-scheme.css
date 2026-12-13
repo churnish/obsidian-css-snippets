@@ -1,0 +1,98 @@
+/* Sky color scheme for default Obsidian theme */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
+/* Extracted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
+
+/* Minimal defines private token layer (--bg1, --ui1, --tx1) requiring Minimal theme install. This snippet re-expresses same colors as default theme --color-base-* ramp, documented override point for color schemes, so every semantic variable derived from ramp follows automatically. */
+
+/* Scope note, nothing below implements this: Minimal rebinds --background-secondary to primary background scoped to right split alone (body:not(.sidebar-color) .mod-right-split), so right sidebar matches editor while left stays secondary. Default theme paints both sidebars from --background-secondary and never separates them, and this snippet only sets variables at body level, so both sidebars stay secondary. */
+
+body.theme-light {
+  /* Surfaces and text, lightest to darkest */
+  --color-base-00: #ffffff;
+  --color-base-05: #fcfcfb;
+  --color-base-10: #faf9f8;
+  --color-base-20: #f7f6f4;
+  --color-base-25: #f2f2f0;
+  --color-base-30: #ededec;
+  --color-base-35: #dbdbda;
+  --color-base-40: #aaa9a5;
+  --color-base-50: #aaa9a5;
+  --color-base-60: #8e8c88;
+  --color-base-70: #72706c;
+  --color-base-100: #37352f;
+
+  /* !important required because Obsidian writes --accent-h/s/l as inline styles on body when custom accent set in Appearance, and inline styles outrank class selectors */
+  --accent-h: 197 !important;
+  --accent-s: 71% !important;
+  --accent-l: 52% !important;
+  --text-on-accent: white !important;
+
+  --text-selection: rgba(131, 201, 229, 0.3);
+  --text-highlight-bg: rgba(255, 225, 0, 0.5);
+  --text-highlight-bg-rgb: 255, 225, 0;
+}
+
+body.theme-dark {
+  /* Surfaces and text, darkest to lightest */
+  --color-base-00: #2f3437;
+  --color-base-05: #32373a;
+  --color-base-10: #34393c;
+  --color-base-20: #373c3f;
+  --color-base-25: #3a3f42;
+  --color-base-30: #3e4245;
+  --color-base-35: #585d5f;
+  --color-base-40: #585d5f;
+  --color-base-50: #585d5f;
+  --color-base-60: #74787a;
+  --color-base-70: #909295;
+  --color-base-100: #ebebeb;
+
+  --accent-h: 197 !important;
+  --accent-s: 71% !important;
+  --accent-l: 52% !important;
+  --text-on-accent: white !important;
+
+  --text-selection: rgba(57, 134, 164, 0.3);
+  --text-highlight-bg: rgba(255, 177, 80, 0.3);
+  --text-highlight-bg-rgb: 255, 177, 80;
+}
+
+/* Sky sets no hues of its own, so Minimal default hues apply in both modes */
+body.theme-light,
+body.theme-dark {
+  --color-red: #d04255;
+  --color-orange: #d5763f;
+  --color-yellow: #e5b567;
+  --color-green: #a8c373;
+  --color-cyan: #73bbb2;
+  --color-blue: #6c99bb;
+  --color-purple: #9e86c8;
+  --color-pink: #b05279;
+
+  /* -rgb pairs deprecated as of Obsidian 1.13, but default theme still defines them, so leaving them unset would leak stock palette into anything still reading them */
+  --color-red-rgb: 208, 66, 85;
+  --color-orange-rgb: 213, 118, 63;
+  --color-yellow-rgb: 229, 181, 103;
+  --color-green-rgb: 168, 195, 115;
+  --color-cyan-rgb: 115, 187, 178;
+  --color-blue-rgb: 108, 153, 187;
+  --color-purple-rgb: 158, 134, 200;
+  --color-pink-rgb: 176, 82, 121;
+}
+
+/* Mobile gate: See AGENTS.md Device gates */
+@media (any-pointer: coarse) {
+  /* Default theme rule .is-mobile.theme-light outranks body.theme-light and sets text to black */
+  body.is-mobile.theme-light {
+    --color-base-100: #37352f;
+  }
+
+  /* Default theme rule .is-mobile.theme-dark outranks body.theme-dark and sets darkest surfaces to near black */
+  body.is-mobile.theme-dark {
+    --color-base-00: #2f3437;
+    --color-base-10: #34393c;
+    --color-base-20: #373c3f;
+  }
+}

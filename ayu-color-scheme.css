@@ -1,0 +1,113 @@
+/* Ayu color scheme for default Obsidian theme */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
+/* Extracted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
+/* Palette: https://github.com/ayu-theme/ayu-colors */
+
+/* Minimal defines private token layer (--bg1, --ui1, --tx1) requiring Minimal theme install. This snippet re-expresses same colors as default theme --color-base-* ramp, documented override point for color schemes, so every semantic variable derived from ramp follows automatically. */
+
+/* Scope note, nothing below implements this: Minimal rebinds --background-secondary to primary background scoped to right split alone (body:not(.sidebar-color) .mod-right-split), so right sidebar matches editor while left stays secondary. Default theme paints both sidebars from --background-secondary and never separates them, and this snippet only sets variables at body level, so both sidebars stay secondary. */
+
+body.theme-light {
+  /* Surfaces and text, lightest to darkest */
+  --color-base-00: #ffffff;
+  --color-base-05: #fdfdfd;
+  --color-base-10: #fafbfc;
+  --color-base-20: #f8f9fa;
+  --color-base-25: #eff2f4;
+  --color-base-30: #e6eaed;
+  --color-base-35: #d5dbe1;
+  --color-base-40: #bdc7d0;
+  --color-base-50: #aaaeb0;
+  --color-base-60: #9aa0a4;
+  --color-base-70: #8a9199;
+  --color-base-100: #5c6165;
+
+  /* !important required because Obsidian writes --accent-h/s/l as inline styles on body when custom accent set in Appearance, and inline styles outrank class selectors */
+  --accent-h: 36 !important;
+  --accent-s: 100% !important;
+  --accent-l: 50% !important;
+  --text-on-accent: white !important;
+
+  --text-selection: rgba(3, 91, 214, 0.15);
+  --text-highlight-bg: rgba(255, 225, 0, 0.5);
+  --text-highlight-bg-rgb: 255, 225, 0;
+
+  --color-red: #e65050;
+  --color-orange: #fa8d3e;
+  --color-yellow: #f2ae49;
+  --color-green: #6cbf43;
+  --color-cyan: #4cbf99;
+  --color-blue: #399ee6;
+  --color-purple: #a37acc;
+  --color-pink: #ff7383;
+
+  /* -rgb pairs deprecated as of Obsidian 1.13, but default theme still defines them, so leaving them unset would leak stock palette into anything still reading them */
+  --color-red-rgb: 230, 80, 80;
+  --color-orange-rgb: 250, 141, 62;
+  --color-yellow-rgb: 242, 174, 73;
+  --color-green-rgb: 108, 191, 67;
+  --color-cyan-rgb: 76, 191, 153;
+  --color-blue-rgb: 57, 158, 230;
+  --color-purple-rgb: 163, 122, 204;
+  --color-pink-rgb: 255, 115, 131;
+}
+
+body.theme-dark {
+  /* Surfaces and text, darkest to lightest */
+  --color-base-00: #232937;
+  --color-base-05: #262c3a;
+  --color-base-10: #282f3d;
+  --color-base-20: #2b3240;
+  --color-base-25: #2f3745;
+  --color-base-30: #333c4a;
+  --color-base-35: #333c4a;
+  --color-base-40: #333c4a;
+  --color-base-50: #495063;
+  --color-base-60: #5c6578;
+  --color-base-70: #707a8c;
+  --color-base-100: #cccac2;
+
+  --accent-h: 35 !important;
+  --accent-s: 100% !important;
+  --accent-l: 60% !important;
+  --text-on-accent: white !important;
+
+  --text-selection: rgba(64, 159, 255, 0.25);
+  --text-highlight-bg: rgba(255, 177, 80, 0.3);
+  --text-highlight-bg-rgb: 255, 177, 80;
+
+  --color-red: #ff6666;
+  --color-orange: #ffad66;
+  --color-yellow: #ffd137;
+  --color-green: #87d96c;
+  --color-cyan: #95e6cb;
+  --color-blue: #73d0ff;
+  --color-purple: #dfbfff;
+  --color-pink: #f27983;
+
+  --color-red-rgb: 255, 102, 102;
+  --color-orange-rgb: 255, 173, 102;
+  --color-yellow-rgb: 255, 209, 55;
+  --color-green-rgb: 135, 217, 108;
+  --color-cyan-rgb: 149, 230, 203;
+  --color-blue-rgb: 115, 208, 255;
+  --color-purple-rgb: 223, 191, 255;
+  --color-pink-rgb: 242, 121, 131;
+}
+
+/* Mobile gate: See AGENTS.md Device gates */
+@media (any-pointer: coarse) {
+  /* Default theme rule .is-mobile.theme-light outranks body.theme-light and sets text to black */
+  body.is-mobile.theme-light {
+    --color-base-100: #5c6165;
+  }
+
+  /* Default theme rule .is-mobile.theme-dark outranks body.theme-dark and sets darkest surfaces to near black */
+  body.is-mobile.theme-dark {
+    --color-base-00: #232937;
+    --color-base-10: #282f3d;
+    --color-base-20: #2b3240;
+  }
+}

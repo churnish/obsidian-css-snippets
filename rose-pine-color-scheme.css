@@ -1,0 +1,120 @@
+/* Rosé Pine color scheme for default Obsidian theme, Dawn in light mode and main variant in dark mode */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
+/* Extracted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
+/* Palette: https://github.com/rose-pine/rose-pine-theme */
+
+/* Minimal defines private token layer (--bg1, --ui1, --tx1) requiring Minimal theme install. This snippet re-expresses same colors as default theme --color-base-* ramp, documented override point for color schemes, so every semantic variable derived from ramp follows automatically. */
+
+/* Scope note, nothing below implements this: Minimal rebinds --background-secondary to primary background scoped to right split alone (body:not(.sidebar-color) .mod-right-split), so right sidebar matches editor while left stays secondary. Default theme paints both sidebars from --background-secondary and never separates them, and this snippet only sets variables at body level, so both sidebars stay secondary. */
+
+/* Dawn */
+body.theme-light {
+  /* Surfaces and text, lightest to darkest */
+  --color-base-00: #fffaf3;
+  --color-base-05: #fdf8f1;
+  --color-base-10: #fcf6ef;
+  --color-base-20: #faf4ed;
+  --color-base-25: #f2ece7;
+  --color-base-30: #eae3e1;
+  --color-base-35: #dfdad9;
+  --color-base-40: #cecacd;
+  --color-base-50: #9893a5;
+  --color-base-60: #88849c;
+  --color-base-70: #797593;
+  --color-base-100: #575279;
+
+  /* !important required because Obsidian writes --accent-h/s/l as inline styles on body when custom accent set in Appearance, and inline styles outrank class selectors */
+  --accent-h: 3 !important;
+  --accent-s: 53% !important;
+  --accent-l: 67% !important;
+  --text-on-accent: white !important;
+
+  --text-selection: rgba(191, 180, 181, 0.35);
+  --text-highlight-bg: rgba(255, 225, 0, 0.5);
+  --text-highlight-bg-rgb: 255, 225, 0;
+
+  --color-red: #b4637a;
+  --color-orange: #d7827e;
+  --color-yellow: #ea9d34;
+  --color-green: #286983;
+  --color-cyan: #56949f;
+  --color-blue: #56949f;
+  --color-purple: #907aa9;
+  --color-pink: #907aa9;
+
+  /* -rgb pairs deprecated as of Obsidian 1.13, but default theme still defines them, so leaving them unset would leak stock palette into anything still reading them */
+  --color-red-rgb: 180, 99, 122;
+  --color-orange-rgb: 215, 130, 126;
+  --color-yellow-rgb: 234, 157, 52;
+  --color-green-rgb: 40, 105, 131;
+  --color-cyan-rgb: 86, 148, 159;
+  --color-blue-rgb: 86, 148, 159;
+  --color-purple-rgb: 144, 122, 169;
+  --color-pink-rgb: 144, 122, 169;
+}
+
+/* Main */
+body.theme-dark {
+  /* Surfaces and text, darkest to lightest */
+  --color-base-00: #1f1d2e;
+  --color-base-05: #222031;
+  --color-base-10: #252335;
+  --color-base-20: #282638;
+  --color-base-25: #2c2a3c;
+  --color-base-30: #312f41;
+  --color-base-35: #403d52;
+  --color-base-40: #524f67;
+  --color-base-50: #6e6a86;
+  --color-base-60: #7f7b98;
+  --color-base-70: #908caa;
+  --color-base-100: #e0def4;
+
+  --accent-h: 2 !important;
+  --accent-s: 55% !important;
+  --accent-l: 83% !important;
+
+  /* Accent (rose) light, and default theme derives hover shades by multiplying lightness, so 83% * 1.29 clamps to pure white and 83% * 1.15 lands near it. Set both shades explicitly to keep links and hover states distinguishable. */
+  --color-accent-1: hsl(2, 55%, 90%);
+  --color-accent-2: hsl(2, 55%, 94%);
+
+  --text-on-accent: white !important;
+
+  --text-selection: rgba(126, 121, 155, 0.35);
+  --text-highlight-bg: rgba(255, 177, 80, 0.3);
+  --text-highlight-bg-rgb: 255, 177, 80;
+
+  --color-red: #eb6f92;
+  --color-orange: #ea9a97;
+  --color-yellow: #f6c177;
+  --color-green: #31748f;
+  --color-cyan: #9ccfd8;
+  --color-blue: #9ccfd8;
+  --color-purple: #c4a7e7;
+  --color-pink: #c4a7e7;
+
+  --color-red-rgb: 235, 111, 146;
+  --color-orange-rgb: 234, 154, 151;
+  --color-yellow-rgb: 246, 193, 119;
+  --color-green-rgb: 49, 116, 143;
+  --color-cyan-rgb: 156, 207, 216;
+  --color-blue-rgb: 156, 207, 216;
+  --color-purple-rgb: 196, 167, 231;
+  --color-pink-rgb: 196, 167, 231;
+}
+
+/* Mobile gate: See AGENTS.md Device gates */
+@media (any-pointer: coarse) {
+  /* Default theme rule .is-mobile.theme-light outranks body.theme-light and sets text to black */
+  body.is-mobile.theme-light {
+    --color-base-100: #575279;
+  }
+
+  /* Default theme rule .is-mobile.theme-dark outranks body.theme-dark and sets darkest surfaces to near black */
+  body.is-mobile.theme-dark {
+    --color-base-00: #1f1d2e;
+    --color-base-10: #252335;
+    --color-base-20: #282638;
+  }
+}

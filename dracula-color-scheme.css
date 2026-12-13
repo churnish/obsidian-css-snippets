@@ -1,0 +1,70 @@
+/* Dracula color scheme for default Obsidian theme, dark mode only */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
+/* Extracted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
+/* Palette: https://github.com/dracula/dracula-theme */
+
+/* Minimal defines private token layer (--bg1, --ui1, --tx1) requiring Minimal theme install. This snippet re-expresses same colors as default theme --color-base-* ramp, documented override point for color schemes, so every semantic variable derived from ramp follows automatically. */
+
+/* Scope note, nothing below implements this: Minimal rebinds --background-secondary to primary background scoped to right split alone (body:not(.sidebar-color) .mod-right-split), so right sidebar matches editor while left stays secondary. Default theme paints both sidebars from --background-secondary and never separates them, and this snippet only sets variables at body level, so both sidebars stay secondary. */
+
+body.theme-dark {
+  /* Surfaces and text, darkest to lightest */
+  --color-base-00: #282a37;
+  --color-base-05: #2a2c3a;
+  --color-base-10: #2d2f3d;
+  --color-base-20: #2f3140;
+  --color-base-25: #323445;
+  --color-base-30: #36384a;
+  --color-base-35: #44475a;
+  --color-base-40: #6272a4;
+  --color-base-50: #6272a4;
+  --color-base-60: #7b88b1;
+  --color-base-70: #949fbe;
+  --color-base-100: #f8f8f2;
+
+  /* !important required because Obsidian writes --accent-h/s/l as inline styles on body when custom accent set in Appearance, and inline styles outrank class selectors */
+  --accent-h: 265 !important;
+  --accent-s: 89% !important;
+  --accent-l: 78% !important;
+
+  /* Accent (purple) light, and default theme derives hover shades by multiplying lightness, so 78% * 1.29 clamps to pure white. Set both shades explicitly to keep links and hover states distinguishable. */
+  --color-accent-1: hsl(265, 89%, 87%);
+  --color-accent-2: hsl(265, 89%, 93%);
+
+  --text-on-accent: white !important;
+
+  --text-selection: rgba(134, 140, 170, 0.3);
+  --text-highlight-bg: rgba(189, 147, 249, 0.35);
+  --text-highlight-bg-rgb: 189, 147, 249;
+
+  --color-red: #ff5555;
+  --color-orange: #ffb86c;
+  --color-yellow: #f1fa8c;
+  --color-green: #50fa7b;
+  --color-cyan: #8be9fd;
+  --color-blue: #6272a4;
+  --color-purple: #bd93f9;
+  --color-pink: #ff79c6;
+
+  /* -rgb pairs deprecated as of Obsidian 1.13, but default theme still defines them, so leaving them unset would leak stock palette into anything still reading them */
+  --color-red-rgb: 255, 85, 85;
+  --color-orange-rgb: 255, 184, 108;
+  --color-yellow-rgb: 241, 250, 140;
+  --color-green-rgb: 80, 250, 123;
+  --color-cyan-rgb: 139, 233, 253;
+  --color-blue-rgb: 98, 114, 164;
+  --color-purple-rgb: 189, 147, 249;
+  --color-pink-rgb: 255, 121, 198;
+}
+
+/* Mobile gate: See AGENTS.md Device gates */
+@media (any-pointer: coarse) {
+  /* Default theme rule .is-mobile.theme-dark outranks body.theme-dark and sets darkest surfaces to near black */
+  body.is-mobile.theme-dark {
+    --color-base-00: #282a37;
+    --color-base-10: #2d2f3d;
+    --color-base-20: #2f3140;
+  }
+}

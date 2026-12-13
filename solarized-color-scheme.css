@@ -1,0 +1,99 @@
+/* Solarized color scheme for default Obsidian theme */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
+/* Extracted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
+/* Palette: https://ethanschoonover.com/solarized/ */
+
+/* Minimal defines private token layer (--bg1, --ui1, --tx1) requiring Minimal theme install. This snippet re-expresses same colors as default theme --color-base-* ramp, documented override point for color schemes, so every semantic variable derived from ramp follows automatically. */
+
+/* Scope note, nothing below implements this: Minimal rebinds --background-secondary to primary background scoped to right split alone (body:not(.sidebar-color) .mod-right-split), so right sidebar matches editor while left stays secondary. Default theme paints both sidebars from --background-secondary and never separates them, and this snippet only sets variables at body level, so both sidebars stay secondary. */
+
+body.theme-light {
+  /* Surfaces and text, lightest to darkest */
+  --color-base-00: #fdf6e3;
+  --color-base-05: #f8f1de;
+  --color-base-10: #f3edda;
+  --color-base-20: #eee8d5;
+  --color-base-25: #ece4ce;
+  --color-base-30: #e9e1c8;
+  --color-base-35: #d0cab8;
+  --color-base-40: #d0cab8;
+  --color-base-50: #abb2ac;
+  --color-base-60: #829090;
+  --color-base-70: #586e75;
+  --color-base-100: #073642;
+
+  /* !important required because Obsidian writes --accent-h/s/l as inline styles on body when custom accent set in Appearance, and inline styles outrank class selectors */
+  --accent-h: 205 !important;
+  --accent-s: 70% !important;
+  --accent-l: 48% !important;
+  --text-on-accent: white !important;
+
+  --text-selection: rgba(202, 197, 182, 0.3);
+  --text-highlight-bg: rgba(203, 75, 22, 0.3);
+  --text-highlight-bg-rgb: 203, 75, 22;
+}
+
+body.theme-dark {
+  /* Surfaces and text, darkest to lightest */
+  --color-base-00: #002b36;
+  --color-base-05: #022f3a;
+  --color-base-10: #05323e;
+  --color-base-20: #073642;
+  --color-base-25: #103c46;
+  --color-base-30: #19414b;
+  --color-base-35: #274850;
+  --color-base-40: #31535b;
+  --color-base-50: #31535b;
+  --color-base-60: #4b676f;
+  --color-base-70: #657b83;
+  --color-base-100: #93a1a1;
+
+  --accent-h: 205 !important;
+  --accent-s: 70% !important;
+  --accent-l: 48% !important;
+  --text-on-accent: white !important;
+
+  --text-selection: rgba(15, 81, 98, 0.3);
+  --text-highlight-bg: rgba(203, 75, 22, 0.35);
+  --text-highlight-bg-rgb: 203, 75, 22;
+}
+
+/* Solarized uses one set of hues for both modes */
+body.theme-light,
+body.theme-dark {
+  --color-red: #dc322f;
+  --color-orange: #cb4b16;
+  --color-yellow: #b58900;
+  --color-green: #859900;
+  --color-cyan: #2aa198;
+  --color-blue: #268bd2;
+  --color-purple: #6c71c4;
+  --color-pink: #d33682;
+
+  /* -rgb pairs deprecated as of Obsidian 1.13, but default theme still defines them, so leaving them unset would leak stock palette into anything still reading them */
+  --color-red-rgb: 220, 50, 47;
+  --color-orange-rgb: 203, 75, 22;
+  --color-yellow-rgb: 181, 137, 0;
+  --color-green-rgb: 133, 153, 0;
+  --color-cyan-rgb: 42, 161, 152;
+  --color-blue-rgb: 38, 139, 210;
+  --color-purple-rgb: 108, 113, 196;
+  --color-pink-rgb: 211, 54, 130;
+}
+
+/* Mobile gate: See AGENTS.md Device gates */
+@media (any-pointer: coarse) {
+  /* Default theme rule .is-mobile.theme-light outranks body.theme-light and sets text to black */
+  body.is-mobile.theme-light {
+    --color-base-100: #073642;
+  }
+
+  /* Default theme rule .is-mobile.theme-dark outranks body.theme-dark and sets darkest surfaces to near black */
+  body.is-mobile.theme-dark {
+    --color-base-00: #002b36;
+    --color-base-10: #05323e;
+    --color-base-20: #073642;
+  }
+}

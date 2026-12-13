@@ -7,7 +7,7 @@
 
 /* Minimal defines private token layer (--bg1, --ui1, --tx1) requiring Minimal theme install. This snippet re-expresses same colors as default theme --color-base-* ramp, documented override point for color schemes, so every semantic variable derived from ramp follows automatically. */
 
-/* Scope note, nothing below implements this: Minimal rebinds --background-secondary to primary background scoped to right split alone (theme.css:3727, body:not(.sidebar-color) .mod-right-split), so right sidebar matches editor while left stays secondary. Default theme paints both sidebars from --background-secondary and never separates them, and this snippet only sets variables at body level, so both sidebars stay secondary. */
+/* Scope note, nothing below implements this: Minimal rebinds --background-secondary to primary background scoped to right split alone (body:not(.sidebar-color) .mod-right-split), so right sidebar matches editor while left stays secondary. Default theme paints both sidebars from --background-secondary and never separates them, and this snippet only sets variables at body level, so both sidebars stay secondary. */
 
 /* Latte */
 body.theme-light {
@@ -60,9 +60,9 @@ body.theme-dark {
   /* Surfaces and text, darkest to lightest */
   --color-base-00: #303446;
   --color-base-05: #333749;
-  --color-base-10: #35394c;
-  --color-base-20: #383c4f;
-  --color-base-25: #3c4054;
+  --color-base-10: #35394d;
+  --color-base-20: #383c50;
+  --color-base-25: #3c4055;
   --color-base-30: #41455a;
   --color-base-35: #51576d;
   --color-base-40: #626880;
@@ -111,3 +111,18 @@ body.theme-dark {
     --background-secondary: #242634;
 }
 */
+
+/* Mobile gate: See AGENTS.md Device gates */
+@media (any-pointer: coarse) {
+  /* Default theme rule .is-mobile.theme-light outranks body.theme-light and sets text to black */
+  body.is-mobile.theme-light {
+    --color-base-100: #4d4f69;
+  }
+
+  /* Default theme rule .is-mobile.theme-dark outranks body.theme-dark and sets darkest surfaces to near black */
+  body.is-mobile.theme-dark {
+    --color-base-00: #303446;
+    --color-base-10: #35394d;
+    --color-base-20: #383c50;
+  }
+}

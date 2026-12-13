@@ -1,0 +1,99 @@
+/* Nord color scheme for default Obsidian theme */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
+/* Extracted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
+/* Palette: https://github.com/nordtheme/nord */
+
+/* Minimal defines private token layer (--bg1, --ui1, --tx1) requiring Minimal theme install. This snippet re-expresses same colors as default theme --color-base-* ramp, documented override point for color schemes, so every semantic variable derived from ramp follows automatically. */
+
+/* Scope note, nothing below implements this: Minimal rebinds --background-secondary to primary background scoped to right split alone (body:not(.sidebar-color) .mod-right-split), so right sidebar matches editor while left stays secondary. Default theme paints both sidebars from --background-secondary and never separates them, and this snippet only sets variables at body level, so both sidebars stay secondary. */
+
+body.theme-light {
+  /* Surfaces and text, lightest to darkest */
+  --color-base-00: #ffffff;
+  --color-base-05: #f9fafb;
+  --color-base-10: #f2f4f8;
+  --color-base-20: #eceff4;
+  --color-base-25: #e2e6ee;
+  --color-base-30: #d8dee9;
+  --color-base-35: #bbcadc;
+  --color-base-40: #81a1c1;
+  --color-base-50: #adb1b8;
+  --color-base-60: #959ca8;
+  --color-base-70: #7d8697;
+  --color-base-100: #2e3440;
+
+  /* !important required because Obsidian writes --accent-h/s/l as inline styles on body when custom accent set in Appearance, and inline styles outrank class selectors */
+  --accent-h: 213 !important;
+  --accent-s: 32% !important;
+  --accent-l: 52% !important;
+  --text-on-accent: white !important;
+
+  --text-selection: rgba(156, 185, 222, 0.3);
+  --text-highlight-bg: rgba(208, 135, 112, 0.35);
+  --text-highlight-bg-rgb: 208, 135, 112;
+}
+
+body.theme-dark {
+  /* Surfaces and text, darkest to lightest */
+  --color-base-00: #2e3440;
+  --color-base-05: #323946;
+  --color-base-10: #373d4c;
+  --color-base-20: #3b4252;
+  --color-base-25: #3f4758;
+  --color-base-30: #434c5e;
+  --color-base-35: #58647b;
+  --color-base-40: #58647b;
+  --color-base-50: #4c566a;
+  --color-base-60: #75829b;
+  --color-base-70: #9eafcc;
+  --color-base-100: #d8dee9;
+
+  --accent-h: 213 !important;
+  --accent-s: 32% !important;
+  --accent-l: 52% !important;
+  --text-on-accent: white !important;
+
+  --text-selection: rgba(129, 142, 180, 0.3);
+  --text-highlight-bg: rgba(208, 135, 112, 0.35);
+  --text-highlight-bg-rgb: 208, 135, 112;
+}
+
+/* Nord uses one set of hues for both modes */
+body.theme-light,
+body.theme-dark {
+  --color-red: #bf616a;
+  --color-orange: #d08770;
+  --color-yellow: #ebcb8b;
+  --color-green: #a3be8c;
+  --color-cyan: #88c0d0;
+  --color-blue: #81a1c1;
+  --color-purple: #b48ead;
+  --color-pink: #b48ead;
+
+  /* -rgb pairs deprecated as of Obsidian 1.13, but default theme still defines them, so leaving them unset would leak stock palette into anything still reading them */
+  --color-red-rgb: 191, 97, 106;
+  --color-orange-rgb: 208, 135, 112;
+  --color-yellow-rgb: 235, 203, 139;
+  --color-green-rgb: 163, 190, 140;
+  --color-cyan-rgb: 136, 192, 208;
+  --color-blue-rgb: 129, 161, 193;
+  --color-purple-rgb: 180, 142, 173;
+  --color-pink-rgb: 180, 142, 173;
+}
+
+/* Mobile gate: See AGENTS.md Device gates */
+@media (any-pointer: coarse) {
+  /* Default theme rule .is-mobile.theme-light outranks body.theme-light and sets text to black */
+  body.is-mobile.theme-light {
+    --color-base-100: #2e3440;
+  }
+
+  /* Default theme rule .is-mobile.theme-dark outranks body.theme-dark and sets darkest surfaces to near black */
+  body.is-mobile.theme-dark {
+    --color-base-00: #2e3440;
+    --color-base-10: #373d4c;
+    --color-base-20: #3b4252;
+  }
+}
