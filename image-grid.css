@@ -6,7 +6,7 @@
 
 /* Scope: All Read view notes; no-img-grid cssclass opts note out, and content inside list cards and Bases views (Dynamic Views covers hold several imgs) never gridded so cards keep own image layout; :where() wrappers keep that exclusion from adding specificity */
 
-/* :has() limited to rules whose target depends on content it cannot see otherwise: grid container, empty paragraphs in image blocks, lone image next to grid; rules on images themselves count image-like siblings (img, image embed) with :nth-child(of) instead */
+/* :has() limited to rules whose target depends on content it cannot see otherwise: grid container and empty paragraphs in image blocks; rules on images themselves count image-like siblings (img, image embed) with :nth-child(of) instead */
 /* Image-like children inside :has() arguments are typed as :where(p) > child: WebKit otherwise re-checks those arguments on every element inserted anywhere, which in iOS Simulator cost 1.44 ms per Dynamic Views card insert (0.34 ms typed) and 37 ms per lazy image load (0.9 ms typed). Costs Android 1-3% more per Read view block insert or image load (Pixel, Chromium WebView). Universal ~ * test stays untyped: typing it made each Read view block insert cost over 100 ms on iOS */
 
 body {
@@ -103,39 +103,7 @@ body {
   object-fit: var(--image-grid-fit);
   align-self: stretch;
 }
-/* Lone image next to grid sits in ordinary paragraph whose larger default margin wins margin collapse, so gap between it and grid would exceed gap between grid rows; gives lone image grid gap on side facing grid. Read view wraps each block in .el-p, so adjacency is tested on wrappers */
-.markdown-preview-view:not(.no-img-grid)
-  .markdown-preview-section
-  .el-p:has(
-    > p
-      > :is(img, .image-embed):last-child:nth-child(
-        n + 2 of :where(p) > img,
-        :where(p) > .image-embed
-      ):not(:not(img, .image-embed, br) ~ *)
-  )
-  + .el-p
-  > p:has(> :is(img, .image-embed):only-child):where(
-    :not(.list-cards.markdown-preview-view div > ul *, .bases-view *)
-  ) {
-  margin-block-start: var(--img-grid-gap);
-}
-.markdown-preview-view:not(.no-img-grid)
-  .markdown-preview-section
-  .el-p:has(
-    + .el-p
-      > p
-      > :is(img, .image-embed):last-child:nth-child(
-        n + 2 of :where(p) > img,
-        :where(p) > .image-embed
-      ):not(:not(img, .image-embed, br) ~ *)
-  )
-  > p:has(> :is(img, .image-embed):only-child):where(
-    :not(.list-cards.markdown-preview-view div > ul *, .bases-view *)
-  ) {
-  margin-block-end: var(--img-grid-gap);
-}
-
-/* Row predicates below copied into image-captions-editor-minimal-captions-with-grids-aligned-to-center.css (equal-width rows and @supports rules): Change both together */
+/* Row predicates below copied into image-captions-editor-minimal-captions-with-grids.css (equal-width rows and @supports rules): Change both together */
 /* Equal-width rows: Every row of one grid (consecutive image paragraphs) is as wide as its widest row, while each image's own width still caps its column. Rows are separate paragraphs with no shared wrapper, so table-row display makes browser wrap each unbroken run of them in one anonymous table (CSS 2.1 section 17.2.1), whose single column is as wide as its widest row and never wider than note. Members: grid row next to grid row or lone image, and lone image next to grid row; lone image between text blocks, or single grid row, matches none of these and keeps layout above */
 .markdown-preview-view:not(.no-img-grid)
   .markdown-preview-section
