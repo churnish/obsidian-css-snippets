@@ -5,10 +5,11 @@
 - snippets/ is a public git repo: **NEVER put personal information in any file or commit message** — names, email addresses, home-directory paths, vault note titles or content.
 - **No history rewrites**: NEVER amend, rebase or otherwise rewrite a commit — fix mistakes with a new commit.
 - Obsidian applies CSS snippet edits instantly on file save — no reload required.
+- **Native interface on mobile**: The user's iPhone and iPad always run with Obsidian's Native interface on. Write and test mobile snippets against it only; NEVER spend work on the mobile layout without it.
 
 ## CSS
 
-- **CSS limits**: When a snippet needs state CSS cannot select on, propose a Templater startup script in `Utility/Templates/` and register it in Templater `startup_templates`. ALWAYS read existing `startup-*.md` scripts first for house conventions. Add JS ONLY for parts CSS cannot express. NEVER port working CSS to JS.
+- **CSS limits**: When a snippet needs state CSS cannot select on, propose a Templater startup script in `Utility/Scripts/Startup/`, where the startup loader runs every script on its own. ALWAYS read the existing scripts there first for house conventions. Add JS ONLY for parts CSS cannot express. NEVER port working CSS to JS.
 - **Avoid `:has()`**: Use ONLY when no `:has()`-free CSS renders the same, and ONLY after an A/B on Android shows no performance dip — desktop hides the cost.
 	- **A/B**: In one run, swap the snippet's `<style>` text between versions and time re-appending the elements it targets plus a forced style recalc. Compare only within one run; absolute times drift between runs.
 	- **Hot shape**: A catch-all child behind a `:has()` ancestor (`> *`, `> :not(…)`) cost about 10 ms per Quick switcher redraw on Android, against 0.2 ms with the children named. Name the children first.
