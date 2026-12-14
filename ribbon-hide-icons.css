@@ -2,14 +2,10 @@
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-/* Desktop and Tablet gates: See AGENTS.md Device gates; phones hide drawer Ribbon natively and filter their Ribbon menu through separate Templater startup script */
+/* Desktop and Tablet gates: See AGENTS.md Device gates; phones show no Ribbon with Native interface on */
 @media (pointer: fine),
   (any-pointer: coarse) and (min-device-width: 600px) and (min-device-height: 600px) {
-  .side-dock-ribbon-action {
-    display: none !important;
-  }
-
-  .side-dock-ribbon-action[aria-label*="​"] {
-    display: flex !important;
+  .side-dock-ribbon-action:not([aria-label*="\200B"]) {
+    display: none;
   }
 }

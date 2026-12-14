@@ -14,7 +14,7 @@
 
   /* Outside Edit view nothing else sits in corner, so undo button room avoid-overlaps snippet reserves; Sleek callouts snippet reads variable as title padding */
   :not(.cm-callout) > * > .callout > & {
-    --callout-title-reserve-end: 0px;
+    --snip-callout-title-reserve-end: 0px;
 
     /* Drop flex spacer avoid-overlaps snippet adds to default titles */
     &::after {

@@ -1,4 +1,4 @@
-/* Quick switcher: Hide Quick switcher hotkey tips on desktop and tablet, reveal on hover or tap */
+/* Quick switcher: Hide hotkey tips on desktop and tablet, reveal on hover or tap */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
@@ -10,7 +10,9 @@
   .prompt-instructions {
     max-height: 0;
     opacity: 0;
-    transition: all 0.2s ease;
+    transition:
+      max-height 0.2s ease,
+      opacity 0.2s ease;
   }
 
   /* Last selector reveals bars before hovered one: bar has one fewer non-hovered bar after it than bars after it only when later bar is hovered. Spelled out for up to 5 bars (Obsidian 1, Quick Switcher++ up to 3) */
@@ -30,6 +32,7 @@
       4 of .prompt-instructions:not(:hover)
     )
   ) {
+    /* Fixed ceiling well above any bar's height (measured 24-51px), since max-height cannot transition to none */
     max-height: 500px;
     opacity: 1;
   }

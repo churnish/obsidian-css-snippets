@@ -1,4 +1,4 @@
-/* Quick Switcher++: Replace native Go to file action on new tab page with Quick Switcher++ launch button, and hide action hotkeys */
+/* Excalidraw + Quick Switcher++: Replace native Go to file action on new tab page with Quick Switcher++ launch button, hide action hotkeys, and sentence-case Excalidraw's New drawing label */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
@@ -12,7 +12,7 @@
   display: none;
 }
 
-/* Hide native Go to file only when Quick Switcher++ button present, so native action returns whenever plugin skips a tab */
+/* Hide native Go to file only when Quick Switcher++ button present, so native action returns whenever plugin skips tab */
 .empty-state-action-list
   > .qsp-empty-state-action-launch
   ~ .empty-state-action:has(.lucide-search) {
@@ -55,9 +55,9 @@
   height: var(--icon-s);
   margin-inline-end: var(--size-4-2);
   background-color: currentColor;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E");
-  -webkit-mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E");
+  mask-size: contain;
+  mask-repeat: no-repeat;
 }
 
 .empty-state-action-list > .qsp-empty-state-action-launch::after {

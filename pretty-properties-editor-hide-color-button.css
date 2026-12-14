@@ -2,6 +2,7 @@
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-body .longtext-color-button {
+/* !important beats Pretty Properties hover rule .metadata-property-value:hover button.longtext-color-button, which outranks this selector */
+.longtext-color-button {
   display: none !important;
 }

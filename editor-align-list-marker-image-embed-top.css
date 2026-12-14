@@ -1,8 +1,11 @@
-/* Align list bullet markers to top of embedded images instead of center */
+/* Align list bullet markers to top of image embeds in Read view and Edit view */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
+/* List cards hide bullet markers and lay out own images, so image embeds inside list cards opt out; :where() keeps original specificity */
 .HyperMD-list-line .image-embed,
-li .image-embed {
+li .image-embed:where(:not(.list-cards.markdown-preview-view div > ul *)) {
   vertical-align: top !important;
+  margin-top: 0 !important;
+  display: inline-block !important;
 }

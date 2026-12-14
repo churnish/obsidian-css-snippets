@@ -44,21 +44,21 @@
   border-radius: var(--image-radius);
 }
 
-/* Max height: CSS cannot read element's own width, so cap comes from width plugin gives image: its cover column width, narrowed in page preview and Canvas by their own max width settings. Cap is --pp-cover-max-height-ratio times that width (height over width, so 3 / 2 is a 2:3 portrait image). Narrower pane or smaller image shrinks image below cap, never above it. Cap is a plain length, not a percentage: Pretty Properties' grid sizes its rows from the image's intrinsic height, which ignores percentage max heights and would leave empty space under a capped image */
+/* Max height: CSS cannot read element's own width, so cap comes from width plugin gives image: its cover column width, narrowed in page preview and Canvas by their own max width settings. Cap is --snip-cover-max-height-ratio times that width (height over width, so 3 / 2 gives 2:3 portrait image). Narrower pane or smaller image shrinks image below cap, never above it. Cap is plain length, not percentage: Pretty Properties' grid sizes its rows from image's intrinsic height, which ignores percentage max heights and would leave empty space under capped image */
 .pp-cover {
-  --pp-cover-image-width: var(--cover-column-width);
-  --pp-cover-max-height-ratio: 4 / 3;
+  --snip-cover-image-width: var(--cover-column-width);
+  --snip-cover-max-height-ratio: 4 / 3;
 }
 
 .hover-popover .pp-cover {
-  --pp-cover-image-width: min(
+  --snip-cover-image-width: min(
     var(--cover-column-width),
     var(--cover-max-width-popover)
   );
 }
 
 .metadata-container.in-canvas .pp-cover {
-  --pp-cover-image-width: min(
+  --snip-cover-image-width: min(
     var(--cover-column-width),
     var(--cover-max-width-canvas)
   );
@@ -66,7 +66,7 @@
 
 .pp-cover-image {
   max-height: calc(
-    var(--pp-cover-image-width) * var(--pp-cover-max-height-ratio)
+    var(--snip-cover-image-width) * var(--snip-cover-max-height-ratio)
   );
 }
 

@@ -6,12 +6,14 @@
 
 /* Tints mix in oklch to match Obsidian's own callout colors; --callout-color now holds full CSS color, not RGB triplet */
 
-/* --callout-title-background: Title bar background; callout types set it on title to replace accent tint */
-/* --callout-border-color: Border and divider color; callout types set it on callout to replace accent mix */
+/* --snip-callout-title-background: Title bar background; callout types set it on title to replace accent tint */
+/* --snip-callout-border-color: Border and divider color; callout types set it on callout to replace accent mix */
 
-.callout:not(.is-collapsible) .callout-title {
+.callout:not(.is-collapsible) .callout-title,
+.callout.is-collapsible.is-collapsed .callout-title,
+.callout.is-collapsible:not(.is-collapsed) .callout-title {
   background-color: var(
-    --callout-title-background,
+    --snip-callout-title-background,
     color-mix(in oklch, var(--callout-color) 10%, transparent)
   );
   cursor: pointer;
@@ -23,21 +25,11 @@
   cursor: pointer;
 }
 
-/* Normal text appearance for non-foldable callouts without content; title last among title and content siblings means no content, and of-filter ignores other children such as action buttons */
-.callout:not(.is-collapsible)
-  .callout-title:nth-last-child(1 of .callout-title, .callout-content)
-  .callout-title-inner {
-  font-weight: normal;
-  color: var(--text-normal);
-}
-
 /* Transparent body; upstream tinted it with Catppuccin mantle, which default theme does not define */
-.callout:not(.is-collapsible) {
+.callout:not(.is-collapsible),
+.callout.is-collapsible {
   padding: 0px;
-  border-color: var(
-    --callout-border-color,
-    color-mix(in oklch, var(--callout-color) 40%, transparent)
-  );
+  border-color: var(--snip-sleek-border-color);
   border-width: 1px;
   border-radius: var(--callout-radius);
   background-color: transparent;
@@ -46,11 +38,7 @@
 .callout .callout-content {
   padding: var(--callout-title-padding) var(--callout-title-padding)
     var(--callout-title-padding) calc(var(--callout-title-padding) * 1.5);
-  border-top: 1px solid
-    var(
-      --callout-border-color,
-      color-mix(in oklch, var(--callout-color) 40%, transparent)
-    );
+  border-top: 1px solid var(--snip-sleek-border-color);
 }
 
 .callout .callout-fold {
@@ -60,7 +48,11 @@
 /* Reset on every callout so nested callouts do not inherit parent's border override */
 .callout {
   --callout-title-padding: var(--size-4-2);
-  --callout-border-color: initial;
+  --snip-callout-border-color: initial;
+  --snip-sleek-border-color: var(
+    --snip-callout-border-color,
+    color-mix(in oklch, var(--callout-color) 40%, transparent)
+  );
 }
 
 /* Title padding kept out of tint rules, whose higher specificity would override chevron layout's inline sides */
@@ -75,8 +67,8 @@
 
 /* Fold chevron right after title text, even when title wraps; flex title text spans full width once wrapped, pushing chevron to far edge */
 /* Inline title text lets anchor positioning read width of its longest line; icon and chevron leave flow, title padding reserves their room */
-/* --callout-title-reserve-end: Extra end room other snippets reserve, e.g., for Callout Copy Buttons */
-/* --callout-title-icon-space: Icon width plus gap; callout types that hide icon set it to 0px on title */
+/* --snip-callout-title-reserve-end: Extra end room other snippets reserve, e.g., for Callout Copy Buttons */
+/* --snip-callout-title-icon-space: Icon width plus gap; callout types that hide icon set it to 0px on title */
 @supports (anchor-name: --callout-title-text) {
   /* Two classes only, so Multi-column and Prompt snippets still hide titles of their callouts */
   .callout > .callout-title {
@@ -85,19 +77,19 @@
     padding-inline-start: calc(
       var(--callout-title-padding) +
         var(
-          --callout-title-icon-space,
+          --snip-callout-title-icon-space,
           calc(var(--icon-size) + var(--size-4-1))
         )
     );
     padding-inline-end: calc(
-      var(--callout-title-padding) + var(--callout-title-reserve-end, 0px)
+      var(--callout-title-padding) + var(--snip-callout-title-reserve-end, 0px)
     );
   }
 
   .callout.is-collapsible > .callout-title {
     padding-inline-end: calc(
       var(--callout-title-padding) + var(--size-4-1) + var(--icon-size) +
-        var(--callout-title-reserve-end, 0px)
+        var(--snip-callout-title-reserve-end, 0px)
     );
   }
 
@@ -123,23 +115,7 @@
 }
 
 .callout.is-collapsible {
-  border-color: var(
-    --callout-border-color,
-    color-mix(in oklch, var(--callout-color) 40%, transparent)
-  );
-  border-width: 1px;
-  border-radius: var(--callout-radius);
-  background-color: transparent;
   --bold-weight: bolder;
-  padding: 0;
-}
-
-.callout.is-collapsible.is-collapsed .callout-title {
-  background-color: var(
-    --callout-title-background,
-    color-mix(in oklch, var(--callout-color) 10%, transparent)
-  );
-  cursor: pointer;
 }
 
 .callout.is-collapsible.is-collapsed .callout-content {
@@ -147,29 +123,13 @@
 }
 
 .callout.is-collapsible:not(.is-collapsed) .callout-title {
-  background-color: var(
-    --callout-title-background,
-    color-mix(in oklch, var(--callout-color) 10%, transparent)
-  );
-  border-color: var(
-    --callout-border-color,
-    color-mix(in oklch, var(--callout-color) 40%, transparent)
-  );
-  cursor: pointer;
-}
-
-.callout.is-collapsible:not(.is-collapsed) .callout-content:not(:empty) {
-  padding: var(--callout-title-padding) var(--callout-title-padding)
-    var(--callout-title-padding) calc(var(--callout-title-padding) * 1.5);
-  border-top: 1px solid
-    var(
-      --callout-border-color,
-      color-mix(in oklch, var(--callout-color) 40%, transparent)
-    );
+  border-color: var(--snip-sleek-border-color);
 }
 
 .callout .list-collapse-indicator {
+  /* Native -2.65em puts fold chevron about 1px from callout border inside narrow content padding above; -35px gives about 3px */
   margin-left: -35px;
+  /* Native 2em end padding spreads fold hit area over bullet; 3px confines it to chevron, so bullet no longer toggles fold */
   padding-right: 3px;
 }
 

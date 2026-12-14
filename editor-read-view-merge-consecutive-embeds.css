@@ -1,4 +1,4 @@
-/* Remove gaps between consecutive note embeds in Read view so they appear as one continuous block */
+/* Remove gaps between consecutive note embeds in Read view so they appear as one continuous block, and render note embeds in Edit view blockquote lines as inline blocks */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
@@ -11,6 +11,7 @@
 
 .HyperMD-quote > .markdown-embed {
   display: inline-block;
-  width: 99.9%;
+  /* 1px short of full width: line padding is quote marker width rounded down, so marker overhangs it by under 1px and full width wraps embed onto second row below marker */
+  width: calc(100% - 1px);
   vertical-align: middle;
 }

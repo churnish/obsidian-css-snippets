@@ -3,7 +3,7 @@
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
 /* Native link variables set on title, not link rules, so resolved, unresolved and external links keep native behavior wherever links render */
-/* currentcolor in a link color resolves to title text color, which links inherit */
+/* currentcolor in link color resolves to title text color, which links inherit */
 /* Native --link-weight resolves once on body, so links would otherwise ignore bold title weight */
 .callout.is-collapsible > .callout-title {
   --link-color: currentcolor;

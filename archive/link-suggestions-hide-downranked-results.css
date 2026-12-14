@@ -1,0 +1,7 @@
+/* Hide downranked results (files matched by Excluded files filters) in link suggester and Quick switcher; hidden rows stay keyboard-selectable */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
+.suggestion-item.mod-downranked {
+  display: none;
+}

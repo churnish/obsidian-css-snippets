@@ -1,22 +1,22 @@
-/* Scroll indicator gradient for canvas cards with overflowing content */
+/* Canvas: Add scroll indicator gradient to cards with overflowing content */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
 .canvas-node-content .markdown-preview-view {
-  --gradient-size: 60px;
+  --snip-canvas-gradient-size: 60px;
 
-  /* Keep Obsidian's node-inserted animation in the list: its animationstart is what makes a card that mounts after load (e.g., on zoom-in) render its text. */
+  /* Keep Obsidian's node-inserted animation in list: its animationstart makes card that mounts after load (e.g., on zoom-in) render its text */
   animation:
-    scroll-mask linear,
+    snip-canvas-scroll-mask linear,
     node-inserted 0.01s;
   animation-timeline: scroll(self), auto;
 }
 
-@keyframes scroll-mask {
+@keyframes snip-canvas-scroll-mask {
   0% {
     mask-image: linear-gradient(
       to bottom,
-      black calc(100% - var(--gradient-size)),
+      black calc(100% - var(--snip-canvas-gradient-size)),
       transparent 100%
     );
   }
@@ -26,8 +26,8 @@
     mask-image: linear-gradient(
       to bottom,
       transparent 0%,
-      black var(--gradient-size),
-      black calc(100% - var(--gradient-size)),
+      black var(--snip-canvas-gradient-size),
+      black calc(100% - var(--snip-canvas-gradient-size)),
       transparent 100%
     );
   }
@@ -36,7 +36,7 @@
     mask-image: linear-gradient(
       to bottom,
       transparent 0%,
-      black var(--gradient-size),
+      black var(--snip-canvas-gradient-size),
       black 100%
     );
   }

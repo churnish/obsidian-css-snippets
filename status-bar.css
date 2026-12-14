@@ -2,7 +2,7 @@
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-/* Zero-backlink count, Excalidraw word count, idle Plugin Update Tracker item and empty bar state come from companion Templater startup script (see startup-status-bar-item-visibility.md) */
+/* Zero-backlink count, Excalidraw word count, idle Plugin Update Tracker item and empty bar state come from companion Templater startup script status-bar-item-visibility.md, not published in this repo */
 
 .status-bar-item.plugin-properties,
 .status-bar-item.plugin-pane-relief,

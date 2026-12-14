@@ -2,11 +2,12 @@
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-/* Adapted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
+/* Extracted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
 
-/* Scope: All Read view notes; no-img-grid cssclass opts note out, and content inside list cards never gridded so cards keep own image layout; :where() wrappers keep that exclusion from adding specificity */
+/* Scope: All Read view notes; no-img-grid cssclass opts note out, and content inside list cards and Bases views (Dynamic Views covers hold several imgs) never gridded so cards keep own image layout; :where() wrappers keep that exclusion from adding specificity */
 
 /* :has() limited to rules whose target depends on content it cannot see otherwise: grid container, empty paragraphs in image blocks, lone image next to grid; rules on images themselves count image-like siblings (img, image embed) with :nth-child(of) instead */
+/* Image-like children inside :has() arguments are typed as :where(p) > child: WebKit otherwise re-checks those arguments on every element inserted anywhere, which in iOS Simulator cost 1.44 ms per Dynamic Views card insert (0.34 ms typed) and 37 ms per lazy image load (0.9 ms typed). Costs Android 1-3% more per Read view block insert or image load (Pixel, Chromium WebView). Universal ~ * test stays untyped: typing it made each Read view block insert cost over 100 ms on iOS */
 
 body {
   --image-grid-fit: cover;
@@ -20,45 +21,36 @@ body {
 
 .markdown-preview-view:not(.no-img-grid)
   .image-embed.is-loaded:where(
-    :not(.list-cards.markdown-preview-view div > ul *)
+    :not(.list-cards.markdown-preview-view div > ul *, .bases-view *)
   ) {
   line-height: 0;
   display: flex;
   align-items: stretch;
-}
-.markdown-preview-view:not(.no-img-grid)
-  .image-embed.is-loaded:where(
-    :not(.list-cards.markdown-preview-view div > ul *)
-  )
+
   img {
-  background-color: var(--image-grid-background);
-}
-.markdown-preview-view:not(.no-img-grid)
-  .image-embed.is-loaded:where(
-    :not(.list-cards.markdown-preview-view div > ul *)
-  )
+    background-color: var(--image-grid-background);
+  }
   img:active {
-  background-color: transparent;
+    background-color: transparent;
+  }
+  /* Image embeds render as blocks here, so line break right after one would leave empty line; also drops breaks between grid images, which would otherwise take grid cells */
+  + br {
+    display: none;
+  }
 }
 .markdown-preview-view:not(.no-img-grid)
   .markdown-preview-section
   > div:has(img)
-  p:empty:where(:not(.list-cards.markdown-preview-view div > ul *)) {
+  p:empty:where(
+    :not(.list-cards.markdown-preview-view div > ul *, .bases-view *)
+  ) {
   display: none;
 }
-/* Image embeds render as blocks here, so line break right after one would leave empty line; also drops breaks between grid images, which would otherwise take grid cells */
-.markdown-preview-view:not(.no-img-grid)
-  .image-embed.is-loaded:where(
-    :not(.list-cards.markdown-preview-view div > ul *)
-  )
-  + br {
-  display: none;
-}
-/* External images (![](https://…)) render as bare img with no image-embed wrapper, so rule above misses breaks after them and each break takes its own grid cell, shrinking pair to thirds; break after img with no image-like sibling stays line break */
+/* External images (![](https://…)) render as bare img with no image-embed wrapper, so embed rule above misses breaks after them and each break takes its own grid cell, shrinking pair to thirds; break after img with no image-like sibling stays line break */
 .markdown-preview-view:not(.no-img-grid)
   .markdown-preview-section
   :is(p, div):not(:has(> :not(img, .image-embed, br))):where(
-    :not(.list-cards.markdown-preview-view div > ul *)
+    :not(.list-cards.markdown-preview-view div > ul *, .bases-view *)
   )
   > img:is(
     :nth-child(n + 2 of img, .image-embed),
@@ -75,20 +67,20 @@ body {
         n + 2 of img,
         .image-embed
       ):not(:not(img, .image-embed, br) ~ *)
-  ):where(:not(.list-cards.markdown-preview-view div > ul *)) {
+  ):where(:not(.list-cards.markdown-preview-view div > ul *, .bases-view *)) {
   display: grid;
   margin-block-start: var(--img-grid-gap);
   margin-block-end: var(--img-grid-gap);
   grid-column-gap: var(--img-grid-gap);
   grid-row-gap: 0;
-  /* Columns share the row equally but stop at their image's own width, so images narrower than their share (Telegram's 320 px video stills) sit together at the left edge instead of each centering in a wide column; a narrow image beside a wide one gives its unused share to the wide one */
+  /* Columns share row equally but stop at their image's own width, so images narrower than their share (Telegram's 320 px video stills) sit together at left edge instead of each centering in wide column; narrow image beside wide one gives its unused share to wide one */
   grid-template-columns: repeat(auto-fit, minmax(0, max-content));
 }
 /* Image-like with another image-like sibling before or after it sits in grid container above */
 .markdown-preview-view:not(.no-img-grid)
   .markdown-preview-section
   :is(p, div):not(:has(> :not(img, .image-embed, br))):where(
-    :not(.list-cards.markdown-preview-view div > ul *)
+    :not(.list-cards.markdown-preview-view div > ul *, .bases-view *)
   )
   > img:is(
     :nth-child(n + 2 of img, .image-embed),
@@ -97,11 +89,11 @@ body {
   object-fit: var(--image-grid-fit);
   align-self: stretch;
 }
-/* Stretch, not upstream's center: a centered img keeps its own aspect height, so fit never crops it and a shorter partner floats mid-row. Specificity matches embed rule this replaced, so image-captions snippet's top alignment for captioned rows still wins */
+/* Stretch, not upstream's center: centered img keeps its own aspect height, so fit never crops it and shorter partner floats mid-row. Specificity matches embed rule this replaced, so image-captions snippet's top alignment for captioned rows still wins */
 .markdown-preview-view:not(.no-img-grid)
   .markdown-preview-section
   :is(p, div):not(:has(> :not(img, .image-embed, br))):where(
-    :not(.list-cards.markdown-preview-view div > ul *)
+    :not(.list-cards.markdown-preview-view div > ul *, .bases-view *)
   )
   > .image-embed:is(
     :nth-child(n + 2 of img, .image-embed),
@@ -111,19 +103,19 @@ body {
   object-fit: var(--image-grid-fit);
   align-self: stretch;
 }
-/* Lone image next to a grid sits in an ordinary paragraph whose larger default margin wins the margin collapse, so gap between it and grid would exceed gap between grid rows; gives lone image grid gap on side facing grid. Read view wraps each block in .el-p, so adjacency is tested on wrappers */
+/* Lone image next to grid sits in ordinary paragraph whose larger default margin wins margin collapse, so gap between it and grid would exceed gap between grid rows; gives lone image grid gap on side facing grid. Read view wraps each block in .el-p, so adjacency is tested on wrappers */
 .markdown-preview-view:not(.no-img-grid)
   .markdown-preview-section
   .el-p:has(
     > p
       > :is(img, .image-embed):last-child:nth-child(
-        n + 2 of img,
-        .image-embed
+        n + 2 of :where(p) > img,
+        :where(p) > .image-embed
       ):not(:not(img, .image-embed, br) ~ *)
   )
   + .el-p
   > p:has(> :is(img, .image-embed):only-child):where(
-    :not(.list-cards.markdown-preview-view div > ul *)
+    :not(.list-cards.markdown-preview-view div > ul *, .bases-view *)
   ) {
   margin-block-start: var(--img-grid-gap);
 }
@@ -133,171 +125,155 @@ body {
     + .el-p
       > p
       > :is(img, .image-embed):last-child:nth-child(
-        n + 2 of img,
-        .image-embed
+        n + 2 of :where(p) > img,
+        :where(p) > .image-embed
       ):not(:not(img, .image-embed, br) ~ *)
   )
   > p:has(> :is(img, .image-embed):only-child):where(
-    :not(.list-cards.markdown-preview-view div > ul *)
+    :not(.list-cards.markdown-preview-view div > ul *, .bases-view *)
   ) {
   margin-block-end: var(--img-grid-gap);
 }
 
-/* Equal-width rows: every row of one grid (consecutive image paragraphs) is as wide as its widest row, while each image's own width still caps its column. Rows are separate paragraphs with no shared wrapper, so table-row display makes the browser wrap each unbroken run of them in one anonymous table (CSS 2.1 section 17.2.1), whose single column is as wide as its widest row and never wider than the note. Members: a grid row next to a grid row or a lone image, and a lone image next to a grid row; a lone image between text blocks, or a single grid row, matches none of these and keeps the layout above */
+/* Row predicates below copied into image-captions-editor-minimal-captions-with-grids-aligned-to-center.css (equal-width rows and @supports rules): Change both together */
+/* Equal-width rows: Every row of one grid (consecutive image paragraphs) is as wide as its widest row, while each image's own width still caps its column. Rows are separate paragraphs with no shared wrapper, so table-row display makes browser wrap each unbroken run of them in one anonymous table (CSS 2.1 section 17.2.1), whose single column is as wide as its widest row and never wider than note. Members: grid row next to grid row or lone image, and lone image next to grid row; lone image between text blocks, or single grid row, matches none of these and keeps layout above */
 .markdown-preview-view:not(.no-img-grid)
   .markdown-preview-section
   > .el-p:is(
     :has(
       > p
         > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
+          n + 2 of :where(p) > img,
+          :where(p) > .image-embed
         ):not(:not(img, .image-embed, br) ~ *)
     ):has(
       + .el-p
         > p
         > :is(img, .image-embed):last-child:is(
-          :only-child,
-          :nth-child(n + 2 of img, .image-embed)
+          :where(p) > :only-child,
+          :where(p)
+            > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
         ):not(:not(img, .image-embed, br) ~ *)
     ),
     .el-p:has(
         > p
           > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
+            :where(p) > :only-child,
+            :where(p)
+              > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
           ):not(:not(img, .image-embed, br) ~ *)
       )
       + :has(
         > p
           > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
+            n + 2 of :where(p) > img,
+            :where(p) > .image-embed
           ):not(:not(img, .image-embed, br) ~ *)
       ),
     :has(> p > :is(img, .image-embed):only-child):has(
       + .el-p
         > p
         > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
+          n + 2 of :where(p) > img,
+          :where(p) > .image-embed
         ):not(:not(img, .image-embed, br) ~ *)
     ),
     .el-p:has(
         > p
           > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
+            n + 2 of :where(p) > img,
+            :where(p) > .image-embed
           ):not(:not(img, .image-embed, br) ~ *)
       )
       + :has(> p > :is(img, .image-embed):only-child)
   ) {
   display: table-row;
+
+  /* Margins inside table cell cannot collapse with anything outside it, so paragraph margins would add up between rows and against neighbors; rows carry only gap to row above */
+  > p {
+    margin-block: 0;
+  }
+  /* Grid gap last row used to offer to next block's margin collapse moves onto that block's wrapper, where it still collapses with block's own margin; ignored when that block is itself row */
+  + :where(div) {
+    margin-block-start: var(--img-grid-gap);
+  }
+  /* repeat(auto-fit, ...) repeats once while row's width is still unknown, so row would report one image's width to table instead of sum; one implicit column per image reports sum. auto, not max-content, as track maximum: equal shares capped at each image's own width while row is at or below its own width, but auto tracks also stretch when table makes row wider */
+  > p:has(
+      > :is(img, .image-embed):last-child:nth-child(
+          n + 2 of img,
+          .image-embed
+        ):not(:not(img, .image-embed, br) ~ *)
+    ) {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, auto);
+  }
+  /* Embed takes its cell's width: plugin that sizes its embed to fit-content (HEIC Viewer), or Obsidian's centering of generic file embed's content, would otherwise keep image at its own width inside wider column */
+  > p > .image-embed {
+    width: auto;
+    justify-content: normal;
+  }
+  /* Image keeps its width attribute or inline width as its max-content size, which is what caps row for table, while percentage minimum only applies once cell has width and makes image fill widened cell; width: 100% instead would replace cap with file's natural width */
+  > p > img,
+  > p > .image-embed img {
+    min-width: 100%;
+  }
 }
 
-/* Margins inside a table cell cannot collapse with anything outside it, so paragraph margins would add up between rows and against neighbors; rows carry only the gap to the row above */
-.markdown-preview-view:not(.no-img-grid)
-  .markdown-preview-section
-  > .el-p:is(
-    :has(
-      > p
-        > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
-        ):not(:not(img, .image-embed, br) ~ *)
-    ):has(
-      + .el-p
-        > p
-        > :is(img, .image-embed):last-child:is(
-          :only-child,
-          :nth-child(n + 2 of img, .image-embed)
-        ):not(:not(img, .image-embed, br) ~ *)
-    ),
-    .el-p:has(
-        > p
-          > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
-          ):not(:not(img, .image-embed, br) ~ *)
-      )
-      + :has(
-        > p
-          > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
-          ):not(:not(img, .image-embed, br) ~ *)
-      ),
-    :has(> p > :is(img, .image-embed):only-child):has(
-      + .el-p
-        > p
-        > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
-        ):not(:not(img, .image-embed, br) ~ *)
-    ),
-    .el-p:has(
-        > p
-          > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
-          ):not(:not(img, .image-embed, br) ~ *)
-      )
-      + :has(> p > :is(img, .image-embed):only-child)
-  )
-  > p {
-  margin-block: 0;
-}
+/* Rows below first row of grid carry grid gap above them. Kept out of nest above: & after combinator under :has() parent makes WebKit re-check rule on every DOM insert or remove (about 8 ms each on iPhone) */
 .markdown-preview-view:not(.no-img-grid)
   .markdown-preview-section
   > .el-p:has(
     > p
       > :is(img, .image-embed):last-child:nth-child(
-        n + 2 of img,
-        .image-embed
+        n + 2 of :where(p) > img,
+        :where(p) > .image-embed
       ):not(:not(img, .image-embed, br) ~ *)
   )
   + .el-p:is(
     :has(
       > p
         > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
+          n + 2 of :where(p) > img,
+          :where(p) > .image-embed
         ):not(:not(img, .image-embed, br) ~ *)
     ):has(
       + .el-p
         > p
         > :is(img, .image-embed):last-child:is(
-          :only-child,
-          :nth-child(n + 2 of img, .image-embed)
+          :where(p) > :only-child,
+          :where(p)
+            > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
         ):not(:not(img, .image-embed, br) ~ *)
     ),
     .el-p:has(
         > p
           > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
+            :where(p) > :only-child,
+            :where(p)
+              > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
           ):not(:not(img, .image-embed, br) ~ *)
       )
       + :has(
         > p
           > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
+            n + 2 of :where(p) > img,
+            :where(p) > .image-embed
           ):not(:not(img, .image-embed, br) ~ *)
       ),
     :has(> p > :is(img, .image-embed):only-child):has(
       + .el-p
         > p
         > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
+          n + 2 of :where(p) > img,
+          :where(p) > .image-embed
         ):not(:not(img, .image-embed, br) ~ *)
     ),
     .el-p:has(
         > p
           > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
+            n + 2 of :where(p) > img,
+            :where(p) > .image-embed
           ):not(:not(img, .image-embed, br) ~ *)
       )
       + :has(> p > :is(img, .image-embed):only-child)
@@ -310,52 +286,54 @@ body {
     :has(
       > p
         > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
+          n + 2 of :where(p) > img,
+          :where(p) > .image-embed
         ):not(:not(img, .image-embed, br) ~ *)
     ):has(
       + .el-p
         > p
         > :is(img, .image-embed):last-child:is(
-          :only-child,
-          :nth-child(n + 2 of img, .image-embed)
+          :where(p) > :only-child,
+          :where(p)
+            > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
         ):not(:not(img, .image-embed, br) ~ *)
     ),
     .el-p:has(
         > p
           > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
+            :where(p) > :only-child,
+            :where(p)
+              > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
           ):not(:not(img, .image-embed, br) ~ *)
       )
       + :has(
         > p
           > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
+            n + 2 of :where(p) > img,
+            :where(p) > .image-embed
           ):not(:not(img, .image-embed, br) ~ *)
       ),
     :has(> p > :is(img, .image-embed):only-child):has(
       + .el-p
         > p
         > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
+          n + 2 of :where(p) > img,
+          :where(p) > .image-embed
         ):not(:not(img, .image-embed, br) ~ *)
     ),
     .el-p:has(
         > p
           > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
+            n + 2 of :where(p) > img,
+            :where(p) > .image-embed
           ):not(:not(img, .image-embed, br) ~ *)
       )
       + :has(> p > :is(img, .image-embed):only-child)
   ):has(
     > p
       > :is(img, .image-embed):last-child:nth-child(
-        n + 2 of img,
-        .image-embed
+        n + 2 of :where(p) > img,
+        :where(p) > .image-embed
       ):not(:not(img, .image-embed, br) ~ *)
   )
   > p,
@@ -364,8 +342,8 @@ body {
   > .el-p:has(
     > p
       > :is(img, .image-embed):last-child:nth-child(
-        n + 2 of img,
-        .image-embed
+        n + 2 of :where(p) > img,
+        :where(p) > .image-embed
       ):not(:not(img, .image-embed, br) ~ *)
   )
   + .el-p:has(> p > :is(img, .image-embed):only-child)
@@ -373,44 +351,46 @@ body {
     :has(
       > p
         > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
+          n + 2 of :where(p) > img,
+          :where(p) > .image-embed
         ):not(:not(img, .image-embed, br) ~ *)
     ):has(
       + .el-p
         > p
         > :is(img, .image-embed):last-child:is(
-          :only-child,
-          :nth-child(n + 2 of img, .image-embed)
+          :where(p) > :only-child,
+          :where(p)
+            > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
         ):not(:not(img, .image-embed, br) ~ *)
     ),
     .el-p:has(
         > p
           > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
+            :where(p) > :only-child,
+            :where(p)
+              > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
           ):not(:not(img, .image-embed, br) ~ *)
       )
       + :has(
         > p
           > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
+            n + 2 of :where(p) > img,
+            :where(p) > .image-embed
           ):not(:not(img, .image-embed, br) ~ *)
       ),
     :has(> p > :is(img, .image-embed):only-child):has(
       + .el-p
         > p
         > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
+          n + 2 of :where(p) > img,
+          :where(p) > .image-embed
         ):not(:not(img, .image-embed, br) ~ *)
     ),
     .el-p:has(
         > p
           > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
+            n + 2 of :where(p) > img,
+            :where(p) > .image-embed
           ):not(:not(img, .image-embed, br) ~ *)
       )
       + :has(> p > :is(img, .image-embed):only-child)
@@ -419,313 +399,43 @@ body {
   margin-block-start: var(--img-grid-gap);
 }
 
-/* Grid gap the last row used to offer to the next block's margin collapse moves onto that block's wrapper, where it still collapses with the block's own margin; ignored when that block is itself a row */
+/* Counterpart for block before grid: any block followed by first row of grid; :has() cannot nest, so membership is spelled out through two sibling steps */
 .markdown-preview-view:not(.no-img-grid)
   .markdown-preview-section
-  > .el-p:is(
-    :has(
-      > p
-        > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
-        ):not(:not(img, .image-embed, br) ~ *)
-    ):has(
-      + .el-p
-        > p
-        > :is(img, .image-embed):last-child:is(
-          :only-child,
-          :nth-child(n + 2 of img, .image-embed)
-        ):not(:not(img, .image-embed, br) ~ *)
-    ),
-    .el-p:has(
-        > p
-          > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
-          ):not(:not(img, .image-embed, br) ~ *)
-      )
-      + :has(
-        > p
-          > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
-          ):not(:not(img, .image-embed, br) ~ *)
-      ),
-    :has(> p > :is(img, .image-embed):only-child):has(
-      + .el-p
-        > p
-        > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
-        ):not(:not(img, .image-embed, br) ~ *)
-    ),
-    .el-p:has(
-        > p
-          > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
-          ):not(:not(img, .image-embed, br) ~ *)
-      )
-      + :has(> p > :is(img, .image-embed):only-child)
-  )
-  + * {
-  margin-block-start: var(--img-grid-gap);
-}
-
-/* Counterpart for the block before a grid: any block followed by the first row of a grid; :has() cannot nest, so membership is spelled out through two sibling steps */
-.markdown-preview-view:not(.no-img-grid)
-  .markdown-preview-section
-  > :has(
+  > :where(.markdown-preview-section > div):has(
     + .el-p
       > p
       > :is(img, .image-embed):last-child:nth-child(
-        n + 2 of img,
-        .image-embed
+        n + 2 of :where(p) > img,
+        :where(p) > .image-embed
       ):not(:not(img, .image-embed, br) ~ *)
   ):has(
     + .el-p
       + .el-p
       > p
       > :is(img, .image-embed):last-child:is(
-        :only-child,
-        :nth-child(n + 2 of img, .image-embed)
+        :where(p) > :only-child,
+        :where(p)
+          > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
       ):not(:not(img, .image-embed, br) ~ *)
   ),
 .markdown-preview-view:not(.no-img-grid)
   .markdown-preview-section
-  > :has(+ .el-p > p > :is(img, .image-embed):only-child):has(
+  > :where(.markdown-preview-section > div):has(
+    + .el-p > p > :is(img, .image-embed):only-child
+  ):has(
     + .el-p
       + .el-p
       > p
       > :is(img, .image-embed):last-child:nth-child(
-        n + 2 of img,
-        .image-embed
+        n + 2 of :where(p) > img,
+        :where(p) > .image-embed
       ):not(:not(img, .image-embed, br) ~ *)
   ) {
   margin-block-end: var(--img-grid-gap);
 }
 
-/* repeat(auto-fit, ...) repeats once while the row's width is still unknown, so a row would report one image's width to the table instead of the sum; one implicit column per image reports the sum. auto, not max-content, as track maximum: equal shares capped at each image's own width while the row is at or below its own width, but auto tracks also stretch when the table makes the row wider */
-.markdown-preview-view:not(.no-img-grid)
-  .markdown-preview-section
-  > .el-p:is(
-    :has(
-      > p
-        > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
-        ):not(:not(img, .image-embed, br) ~ *)
-    ):has(
-      + .el-p
-        > p
-        > :is(img, .image-embed):last-child:is(
-          :only-child,
-          :nth-child(n + 2 of img, .image-embed)
-        ):not(:not(img, .image-embed, br) ~ *)
-    ),
-    .el-p:has(
-        > p
-          > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
-          ):not(:not(img, .image-embed, br) ~ *)
-      )
-      + :has(
-        > p
-          > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
-          ):not(:not(img, .image-embed, br) ~ *)
-      ),
-    :has(> p > :is(img, .image-embed):only-child):has(
-      + .el-p
-        > p
-        > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
-        ):not(:not(img, .image-embed, br) ~ *)
-    ),
-    .el-p:has(
-        > p
-          > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
-          ):not(:not(img, .image-embed, br) ~ *)
-      )
-      + :has(> p > :is(img, .image-embed):only-child)
-  )
-  > p:has(
-    > :is(img, .image-embed):last-child:nth-child(
-        n + 2 of img,
-        .image-embed
-      ):not(:not(img, .image-embed, br) ~ *)
-  ) {
-  grid-template-columns: none;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, auto);
-}
-
-/* An embed takes its cell's width: a plugin that sizes its embed to fit-content (HEIC Viewer), or Obsidian's centering of a generic file embed's content, would otherwise keep the image at its own width inside a wider column */
-.markdown-preview-view:not(.no-img-grid)
-  .markdown-preview-section
-  > .el-p:is(
-    :has(
-      > p
-        > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
-        ):not(:not(img, .image-embed, br) ~ *)
-    ):has(
-      + .el-p
-        > p
-        > :is(img, .image-embed):last-child:is(
-          :only-child,
-          :nth-child(n + 2 of img, .image-embed)
-        ):not(:not(img, .image-embed, br) ~ *)
-    ),
-    .el-p:has(
-        > p
-          > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
-          ):not(:not(img, .image-embed, br) ~ *)
-      )
-      + :has(
-        > p
-          > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
-          ):not(:not(img, .image-embed, br) ~ *)
-      ),
-    :has(> p > :is(img, .image-embed):only-child):has(
-      + .el-p
-        > p
-        > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
-        ):not(:not(img, .image-embed, br) ~ *)
-    ),
-    .el-p:has(
-        > p
-          > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
-          ):not(:not(img, .image-embed, br) ~ *)
-      )
-      + :has(> p > :is(img, .image-embed):only-child)
-  )
-  > p
-  > .image-embed {
-  width: auto;
-  justify-content: normal;
-}
-
-/* Image keeps its width attribute or inline width as its max-content size, which is what caps the row for the table, while a percentage minimum only applies once the cell has a width and makes the image fill a widened cell; width: 100% instead would replace the cap with the file's natural width */
-.markdown-preview-view:not(.no-img-grid)
-  .markdown-preview-section
-  > .el-p:is(
-    :has(
-      > p
-        > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
-        ):not(:not(img, .image-embed, br) ~ *)
-    ):has(
-      + .el-p
-        > p
-        > :is(img, .image-embed):last-child:is(
-          :only-child,
-          :nth-child(n + 2 of img, .image-embed)
-        ):not(:not(img, .image-embed, br) ~ *)
-    ),
-    .el-p:has(
-        > p
-          > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
-          ):not(:not(img, .image-embed, br) ~ *)
-      )
-      + :has(
-        > p
-          > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
-          ):not(:not(img, .image-embed, br) ~ *)
-      ),
-    :has(> p > :is(img, .image-embed):only-child):has(
-      + .el-p
-        > p
-        > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
-        ):not(:not(img, .image-embed, br) ~ *)
-    ),
-    .el-p:has(
-        > p
-          > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
-          ):not(:not(img, .image-embed, br) ~ *)
-      )
-      + :has(> p > :is(img, .image-embed):only-child)
-  )
-  > p
-  > img,
-.markdown-preview-view:not(.no-img-grid)
-  .markdown-preview-section
-  > .el-p:is(
-    :has(
-      > p
-        > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
-        ):not(:not(img, .image-embed, br) ~ *)
-    ):has(
-      + .el-p
-        > p
-        > :is(img, .image-embed):last-child:is(
-          :only-child,
-          :nth-child(n + 2 of img, .image-embed)
-        ):not(:not(img, .image-embed, br) ~ *)
-    ),
-    .el-p:has(
-        > p
-          > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
-          ):not(:not(img, .image-embed, br) ~ *)
-      )
-      + :has(
-        > p
-          > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
-          ):not(:not(img, .image-embed, br) ~ *)
-      ),
-    :has(> p > :is(img, .image-embed):only-child):has(
-      + .el-p
-        > p
-        > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
-        ):not(:not(img, .image-embed, br) ~ *)
-    ),
-    .el-p:has(
-        > p
-          > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
-          ):not(:not(img, .image-embed, br) ~ *)
-      )
-      + :has(> p > :is(img, .image-embed):only-child)
-  )
-  > p
-  > .image-embed
-  img {
-  min-width: 100%;
-}
-
-/* Proportional shares: auto tracks split a widened row's extra width equally; a flex row whose grow factors are the images' width attributes splits it in proportion instead. Only rows where every image has a width (CSS cannot read a file's natural width) and none has a real Image Captions caption (those need the grid's caption row). Such a row wider than the note also shrinks in proportion, instead of in equal shares capped at each width. @supports keeps engines without typed attr() on the grid above */
+/* Proportional shares: Auto tracks split widened row's extra width equally; flex row whose grow factors are images' width attributes splits it in proportion instead. Only rows where every image has width (CSS cannot read file's natural width) and none has real Image Captions caption (those need grid's caption row). Such row wider than note also shrinks in proportion, instead of in equal shares capped at each width. @supports keeps engines without typed attr() on grid above */
 @supports (flex-grow: attr(width type(<number>), 1)) {
   .markdown-preview-view:not(.no-img-grid)
     .markdown-preview-section
@@ -733,29 +443,31 @@ body {
       :has(
         > p
           > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
+            n + 2 of :where(p) > img,
+            :where(p) > .image-embed
           ):not(:not(img, .image-embed, br) ~ *)
       ):has(
         + .el-p
           > p
           > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
+            :where(p) > :only-child,
+            :where(p)
+              > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
           ):not(:not(img, .image-embed, br) ~ *)
       ),
       .el-p:has(
           > p
             > :is(img, .image-embed):last-child:is(
-              :only-child,
-              :nth-child(n + 2 of img, .image-embed)
+              :where(p) > :only-child,
+              :where(p)
+                > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
             ):not(:not(img, .image-embed, br) ~ *)
         )
         + :has(
           > p
             > :is(img, .image-embed):last-child:nth-child(
-              n + 2 of img,
-              .image-embed
+              n + 2 of :where(p) > img,
+              :where(p) > .image-embed
             ):not(:not(img, .image-embed, br) ~ *)
         )
     )
@@ -766,47 +478,10 @@ body {
       )
     ) {
     display: flex;
-  }
-  .markdown-preview-view:not(.no-img-grid)
-    .markdown-preview-section
-    > .el-p:is(
-      :has(
-        > p
-          > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
-          ):not(:not(img, .image-embed, br) ~ *)
-      ):has(
-        + .el-p
-          > p
-          > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
-          ):not(:not(img, .image-embed, br) ~ *)
-      ),
-      .el-p:has(
-          > p
-            > :is(img, .image-embed):last-child:is(
-              :only-child,
-              :nth-child(n + 2 of img, .image-embed)
-            ):not(:not(img, .image-embed, br) ~ *)
-        )
-        + :has(
-          > p
-            > :is(img, .image-embed):last-child:nth-child(
-              n + 2 of img,
-              .image-embed
-            ):not(:not(img, .image-embed, br) ~ *)
-        )
-    )
-    > p:not(
-      :has(
-        > :is(img, .image-embed):not([width]),
-        .image-captions-caption:not([data-caption-text="img"])
-      )
-    )
+
     > :is(img, .image-embed) {
-    flex: attr(width type(<number>), 1) 1 0px;
-    min-width: 0;
+      flex: attr(width type(<number>), 1) 1 0px;
+      min-width: 0;
+    }
   }
 }

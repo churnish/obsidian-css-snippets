@@ -1,7 +1,8 @@
-/* Make unresolved links match resolved link color on hover so they do not look broken */
+/* Make unresolved links outside headings match resolved link color on hover so they do not look broken */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6) .is-unresolved:hover {
+/* Excludes links inside headings: Read view headings are h1-h6, Edit view heading lines carry HyperMD-header */
+.is-unresolved:not(:is(h1, h2, h3, h4, h5, h6, .HyperMD-header) *):hover {
   color: var(--link-color-hover) !important;
 }

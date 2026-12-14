@@ -1,8 +1,9 @@
-/* Pretty Properties: Remove border radius from banner images */
+/* Pretty Properties: Remove rounded top corners from banner images */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-.banner-image img {
-  border-top-left-radius: 0 !important;
-  border-top-right-radius: 0 !important;
+/* Two classes outrank plugin's .pp-banner img rule, which rounds top corners only */
+.pp-banner .pp-banner-image {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }

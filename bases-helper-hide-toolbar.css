@@ -1,9 +1,9 @@
-/* Bases: Hide toolbar */
+/* Bases: Hide toolbar via no-toolbar cssclass or alt flag */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
 :is(
-    .bases-no-toolbar,
+    .no-toolbar,
     .bases-embed:is(
       [alt="no-toolbar"],
       [alt^="no-toolbar|"],

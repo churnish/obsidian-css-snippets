@@ -1,145 +1,116 @@
-/* Excalidraw: Enlarge Excalidraw UI on tablet */
+/* Excalidraw: Enlarge UI on tablet */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
 /* Tablet gate: See AGENTS.md Device gates */
 @media (any-pointer: coarse) and (min-device-width: 600px) and (min-device-height: 600px) {
-  /* Top toolbar icon containers: 25 -> 32px */
-  .is-tablet .excalidraw .App-toolbar .ToolIcon__icon {
-    width: 32px !important;
-    height: 32px !important;
-  }
-  .is-tablet .excalidraw .ToolIcon.Shape,
-  .is-tablet .excalidraw .ToolIcon.Shape.fillable {
-    min-width: 32px !important;
-    min-height: 32px !important;
-  }
+  .is-tablet .excalidraw {
+    --snip-excalidraw-button-size: 32px;
+    --snip-excalidraw-icon-size: 18px;
+    --snip-excalidraw-menu-size: 36px;
 
-  /* All SVGs uniformly: 14 -> 18px */
-  .is-tablet .excalidraw .ToolIcon__icon svg,
-  .is-tablet .excalidraw .sidebar-trigger svg {
-    width: 18px !important;
-    height: 18px !important;
-  }
+    /* Top toolbar icon containers: 25 -> 32px */
+    & .App-toolbar .ToolIcon__icon {
+      width: var(--snip-excalidraw-button-size) !important;
+      height: var(--snip-excalidraw-button-size) !important;
+    }
 
-  /* Hamburger menu */
-  .is-tablet .excalidraw .main-menu-trigger {
-    width: 32px !important;
-    height: 32px !important;
-  }
-  .is-tablet .excalidraw .main-menu-trigger svg {
-    width: 18px !important;
-    height: 18px !important;
-  }
+    /* All SVGs uniformly: 14 -> 18px */
+    & .ToolIcon__icon svg,
+    & .sidebar-trigger svg {
+      width: var(--snip-excalidraw-icon-size) !important;
+      height: var(--snip-excalidraw-icon-size) !important;
+    }
 
-  /* Extra-tools dropdown */
-  .is-tablet .excalidraw .dropdown-menu-button {
-    width: 32px !important;
-    height: 32px !important;
-  }
-  .is-tablet .excalidraw .dropdown-menu-button svg {
-    width: 18px !important;
-    height: 18px !important;
-  }
+    /* Hamburger menu */
+    & .main-menu-trigger {
+      width: var(--snip-excalidraw-button-size) !important;
+      height: var(--snip-excalidraw-button-size) !important;
+    }
+    & .main-menu-trigger svg {
+      width: var(--snip-excalidraw-icon-size) !important;
+      height: var(--snip-excalidraw-icon-size) !important;
+    }
 
-  /* Toolbar divider */
-  .is-tablet .excalidraw .App-toolbar__divider {
-    height: 26px !important;
-  }
+    /* Extra-tools dropdown; zoom menu button shares its class but holds text label, sized under Zoom below */
+    & .dropdown-menu-button:not(.zoom-menu-trigger) {
+      width: var(--snip-excalidraw-button-size) !important;
+      height: var(--snip-excalidraw-button-size) !important;
+    }
+    & .dropdown-menu-button svg {
+      width: var(--snip-excalidraw-icon-size) !important;
+      height: var(--snip-excalidraw-icon-size) !important;
+    }
 
-  /* Right-side Obsidian menu: 28 -> 36px */
-  .is-tablet .excalidraw .ExcalidrawObsidianMenu .ToolIcon__icon {
-    width: 36px !important;
-    height: 36px !important;
-  }
+    /* Toolbar divider */
+    & .App-toolbar__divider {
+      height: 26px !important;
+    }
 
-  /* Fullscreen icons (lucide-maximize / lucide-minimize via ::after) */
-  .is-tablet
-    .excalidraw
-    .ExcalidrawObsidianMenu
-    .ToolIcon__icon[aria-label="Goto fullscreen mode"]::after,
-  .is-tablet
-    .excalidraw
-    .ExcalidrawObsidianMenu
-    .ToolIcon__icon[aria-label="Exit fullscreen mode"]::after {
-    width: 18px !important;
-    height: 18px !important;
-  }
+    /* Tool buttons next to Library button, as large as it: 2rem -> 36px. Tray UI mode keeps them in tray container, full and compact UI modes in top-right host slot */
+    & .tray-misc-tools-container .ToolIcon__icon,
+    & .exc-region-top-right-host-slot .ToolIcon__icon {
+      width: var(--snip-excalidraw-menu-size) !important;
+      height: var(--snip-excalidraw-menu-size) !important;
+    }
 
-  /* Right-side Library button */
-  .is-tablet .excalidraw .sidebar-trigger__label-element {
-    width: 36px !important;
-    height: 36px !important;
-  }
-  .is-tablet .excalidraw .sidebar-trigger.default-sidebar-trigger {
-    width: 36px !important;
-    height: 36px !important;
-  }
+    /* Right-side Library button */
+    & .sidebar-trigger__label-element {
+      width: var(--snip-excalidraw-menu-size) !important;
+      height: var(--snip-excalidraw-menu-size) !important;
+    }
+    & .sidebar-trigger.default-sidebar-trigger {
+      width: var(--snip-excalidraw-menu-size) !important;
+      height: var(--snip-excalidraw-menu-size) !important;
+    }
 
-  /* Zoom buttons */
-  .is-tablet .excalidraw .zoom-button {
-    height: 32px !important;
-    min-width: 32px !important;
-  }
-  .is-tablet .excalidraw .zoom-button .ToolIcon__icon {
-    width: 32px !important;
-    height: 32px !important;
-  }
-  .is-tablet .excalidraw .reset-zoom-button {
-    font-size: 15.5px !important;
-    min-width: 58px !important;
-  }
+    /* Zoom menu button holds percentage label: 56x27 -> 66x32px */
+    & .zoom-menu-trigger {
+      width: 66px !important;
+      height: var(--snip-excalidraw-button-size) !important;
+      font-size: 15.5px !important;
+    }
 
-  /* Undo/redo */
-  .is-tablet .excalidraw .undo-redo-buttons {
-    height: 32px !important;
-  }
-  .is-tablet .excalidraw .undo-button-container,
-  .is-tablet .excalidraw .redo-button-container {
-    width: 47px !important;
-    height: 32px !important;
-  }
-  .is-tablet .excalidraw .undo-redo-buttons .ToolIcon_type_button {
-    height: 32px !important;
-    min-width: 47px !important;
-  }
-  .is-tablet .excalidraw .undo-redo-buttons .ToolIcon__icon {
-    width: 32px !important;
-    height: 32px !important;
-  }
+    /* Minimap toggle, undo, redo: 27 -> 32px. Their icon boxes fill button, so sizing button keeps icon centered */
+    & .minimap-toggle-button,
+    & .undo-redo-buttons button {
+      width: var(--snip-excalidraw-button-size) !important;
+      height: var(--snip-excalidraw-button-size) !important;
+    }
 
-  /* Help icon */
-  .is-tablet .excalidraw .help-icon {
-    width: 32px !important;
-    height: 32px !important;
-  }
-  .is-tablet .excalidraw .help-icon svg {
-    width: 18px !important;
-    height: 18px !important;
-  }
+    /* Help icon */
+    & .help-icon {
+      width: var(--snip-excalidraw-button-size) !important;
+      height: var(--snip-excalidraw-button-size) !important;
+    }
+    & .help-icon svg {
+      width: var(--snip-excalidraw-icon-size) !important;
+      height: var(--snip-excalidraw-icon-size) !important;
+    }
 
-  /* Zen-mode button */
-  .is-tablet .excalidraw .disable-zen-mode {
-    font-size: 13px !important;
-    height: 32px !important;
-  }
+    /* Zen-mode button */
+    & .disable-zen-mode {
+      font-size: 13px !important;
+      height: var(--snip-excalidraw-button-size) !important;
+    }
 
-  /* Island containers */
-  .is-tablet .excalidraw .Island {
-    padding: 5px !important;
-    border-radius: 10px !important;
-  }
+    /* Island containers */
+    & .Island {
+      padding: 5px !important;
+      border-radius: 10px !important;
+    }
 
-  /* Hint text below toolbar: 10.5 -> 13px */
-  .is-tablet .excalidraw .HintViewer {
-    font-size: 13px !important;
-  }
-  .is-tablet .excalidraw .HintViewer kbd {
-    font-size: 12.5px !important;
-  }
+    /* Hint text below toolbar: 10.5 -> 13px */
+    & .HintViewer {
+      font-size: 13px !important;
+    }
+    & .HintViewer kbd {
+      font-size: 12.5px !important;
+    }
 
-  /* Push hamburger menu below iPadOS status bar in fullscreen */
-  .is-tablet .mod-root.excalidraw-visible .excalidraw .main-menu-trigger {
-    margin-top: env(safe-area-inset-top, 20px) !important;
+    /* Push hamburger menu below iPadOS status bar in fullscreen */
+    .mod-root.excalidraw-visible & .main-menu-trigger {
+      margin-top: env(safe-area-inset-top, 20px) !important;
+    }
   }
 }

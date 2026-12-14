@@ -2,15 +2,16 @@
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-/* Normal highlighted text — keep default color */
+/* Normal highlighted text: inherit surrounding line color (heading, quote, faint checked task) instead of native --text-normal color */
 .cm-s-obsidian span.cm-formatting-highlight,
 .cm-s-obsidian span.cm-highlight {
-  --text-normal: var(--text-normal);
+  color: inherit;
 }
 
-/* Bold text within highlights */
+/* Bold text within highlights: theme's --bold-color, which native highlight color overrides; --text-normal passes it to nested spans that read it */
+/* app.css declares --bold-color: inherit on body, which leaves it unset, so currentColor fallback keeps surrounding color, as rule above does */
 .cm-s-obsidian span.cm-formatting-highlight.cm-strong,
 .cm-s-obsidian span.cm-highlight.cm-strong {
-  --text-normal: var(--bold-color);
-  color: var(--bold-color);
+  --text-normal: var(--bold-color, currentColor);
+  color: var(--bold-color, currentColor);
 }

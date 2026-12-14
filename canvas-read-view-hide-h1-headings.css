@@ -1,8 +1,8 @@
-/* Canvas: Hide H1 headings inside Canvas card embeds to avoid duplicated card title */
+/* Canvas: Hide H1 headings inside Canvas file cards to avoid duplicated card title */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-.canvas-node-content .markdown-embed-content h1,
-.canvas-node .markdown-rendered h1 {
-  display: none !important;
+/* File cards only: their content element gains is-loaded once file loads, while text cards never carry it and show no title label, so H1 typed in text card stays visible */
+.canvas-node-content.markdown-embed.is-loaded .markdown-embed-content h1 {
+  display: none;
 }

@@ -1,12 +1,12 @@
-/* Sidebar Highlights: Restyle pane to match native search pane — toolbar, search field, group headers, cards, and Obsidian font and icon scales */
+/* Sidebar Highlights and Tasks: Restyle pane to match native search pane — toolbar, search field, group headers, cards, and Obsidian font and icon scales */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
 /* Accent tinting of search matches in this pane lives in element-highlight-color-accent.css, which owns that concern */
 
-/* ========================================================================
-   Toolbar
-   ======================================================================== */
+/* ----------------------------------------- */
+/* Toolbar */
+/* ----------------------------------------- */
 
 .highlights-search-container {
   justify-content: center;
@@ -20,7 +20,7 @@
 }
 
 /* Native puts opacity on glyph, plugin puts it on button, so plugin dims its own hover and active background too */
-/* Active states are listed explicitly so this does not rely on snippets loading after plugin styles to win the tie */
+/* Active states listed explicitly so this does not rely on snippets loading after plugin styles to win tie */
 .highlights-search-container .highlights-group-button,
 .highlights-search-container .highlights-group-button:hover,
 .highlights-search-container .highlights-group-button.active,
@@ -53,9 +53,9 @@
   background-color: var(--background-modifier-hover) !important;
 }
 
-/* Plugin swaps toggle glyph to an X while search open; native keeps loupe and only restyles it */
+/* Plugin swaps toggle glyph to X while search open; native keeps loupe and only restyles it */
 /* Path data cannot be reached from CSS, so hide swapped glyph and mask native loupe over it */
-/* Keyed on data-action rather than aria-label, which plugin localises (closeSearch ships translations) */
+/* Keyed on data-action rather than aria-label, which plugin localizes (closeSearch ships translations) */
 .highlights-search-container
   .highlights-group-button[data-action="search"].active
   > svg {
@@ -76,18 +76,18 @@
   mask-repeat: no-repeat;
 }
 
-/* ========================================================================
-   Search field
-   ======================================================================== */
+/* ----------------------------------------- */
+/* Search field */
+/* ----------------------------------------- */
 
 /* Search bar sits in own opaque strip fenced by 1px border on all sides, reading as dividers above and below */
 /* Rest of pane runs transparent over sidebar background, so drop both to match */
 .highlights-search-input-container {
-  /* Private to this snippet, so deliberately NOT in the --sh- prefix the plugin owns */
+  /* Private to this snippet, so deliberately NOT in --sh- prefix plugin owns */
   /* Native insets its field by --size-4-2 via .nav-header padding; plugin uses 12px, leaving field visibly narrower */
   --snip-search-inset-x: var(--size-4-2);
 
-  /* Native separates buttons row from field by a 4px container margin; plugin's 8px padding reads as a taller gap */
+  /* Native separates buttons row from field by 4px container margin; plugin's 8px padding reads as taller gap */
   --snip-search-inset-y: var(--size-4-1);
 
   border: none;
@@ -95,8 +95,8 @@
   padding: var(--snip-search-inset-y) var(--snip-search-inset-x);
 }
 
-/* Native draws its loupe as a masked ::before on the container, since ::before does not render on a replaced input */
-/* Offset by the container padding native does not carry, so the glyph still lands 16px from the pane edge */
+/* Native draws its loupe as masked ::before on container, since ::before does not render on replaced input */
+/* Offset by container padding native does not carry, so glyph still lands 16px from pane edge */
 .highlights-search-input-container::before {
   content: "";
   position: absolute;
@@ -120,22 +120,22 @@
   /* Copied verbatim from Obsidian's own .search-input-container input, including its -2px */
   padding-inline-start: calc(var(--search-icon-size) * 2 - 2px);
 
-  /* Plugin asks for var(--font-ui), which Obsidian does not define, so the declaration drops and the font silently inherits */
+  /* Plugin asks for var(--font-ui), which Obsidian does not define, so declaration drops and font silently inherits */
   font-family: var(--font-interface);
 }
 
-/* Plugin draws focus as a 1px inset ring; native draws --input-border-width-focus outside the box */
+/* Plugin draws focus as 1px inset ring; native draws --input-border-width-focus outside box */
 .highlights-search-input-container .highlights-search-input:focus {
   box-shadow: 0 0 0 var(--input-border-width-focus)
     var(--background-modifier-border-focus);
 }
 
-/* ========================================================================
-   Search feedback — chips, suggestions, query explanation
-   ======================================================================== */
+/* ----------------------------------------- */
+/* Search feedback — chips, suggestions, query explanation */
+/* ----------------------------------------- */
 
 /* Plugin hardcodes pixel sizes here, so this text ignores interface font size */
-/* Standalone text takes the absolute UI scale; badges and indicators take relative --font-smallest to stay sub-scale against their host */
+/* Standalone text takes absolute UI scale; badges and indicators take relative --font-smallest to stay sub-scale against their host */
 .highlights-sidebar-content .search-chip,
 .highlights-sidebar-content .search-chip-group-label,
 .highlights-sidebar-content .simple-search-suggestion-icon {
@@ -155,9 +155,9 @@
   font-weight: var(--font-semibold);
 }
 
-/* Native renders its search explanation as plain muted text on the pane background, where plugin boxes it in a filled, rounded, italicised chip with a monospace term */
-/* Native drops that explanation 12px below the field: 8px clear of it, then 4px of container padding */
-/* Horizontal 8px lands the text at 16px from the pane edge, matching native once the parent's own inset is added */
+/* Native renders its search explanation as plain muted text on pane background, where plugin boxes it in filled, rounded, italicized chip with monospace term */
+/* Native drops that explanation 12px below field: 8px clear of it, then 4px of container padding */
+/* Horizontal 8px lands text at 16px from pane edge, matching native once parent's own inset added */
 .highlights-sidebar-content .simple-search-preview {
   background-color: transparent;
   border-radius: 0;
@@ -176,21 +176,21 @@
   font-weight: var(--font-normal);
 }
 
-/* ========================================================================
-   Group headers
-   ======================================================================== */
+/* ----------------------------------------- */
+/* Group headers */
+/* ----------------------------------------- */
 
-/* Line under a group header is drawn by the counts row's own top border, not by the header */
+/* Line under group header drawn by counts row's own top border, not by header */
 .highlights-list-area .highlight-group-header,
 .highlights-list-area .collection-stats {
   border-top: none;
   border-bottom: none;
 }
 
-/* Group header is the counterpart of a native search-result file title, which renders at --font-ui-small / --font-normal; plugin ran a heavier 15px at weight 500 */
-/* Uppercasing is presentational only, since plugin keeps original case in the DOM, so dropping the transform restores it */
+/* Group header counterpart of native search-result file title, which renders at --font-ui-small / --font-normal; plugin ran heavier 15px at weight 500 */
+/* Uppercasing presentational only, since plugin keeps original case in DOM, so dropping transform restores it */
 /* Letter spacing goes with it: it exists to make all-caps legible, and native titles run at normal spacing */
-/* Native mutes a collapsed result title and lifts it once expanded, via .search-result:not(.is-collapsed) .search-result-file-title { color: var(--nav-item-color-active) } */
+/* Native mutes collapsed result title and lifts it once expanded, via .search-result:not(.is-collapsed) .search-result-file-title { color: var(--nav-item-color-active) } */
 .highlights-list-area .highlight-group-header {
   font-size: var(--font-ui-small);
   font-weight: var(--font-normal);
@@ -203,8 +203,8 @@
   color: var(--nav-item-color-active);
 }
 
-/* Native collapse control uses its own right-triangle glyph, not a Lucide chevron: wider and deeper (M3 8L12 17L21 8 against Lucide's m6 9 6 6 6-6), drawn at 10px with a 4px stroke */
-/* Both sizes are hardcoded in app.css with no token behind them, so they are mirrored literally */
+/* Native collapse control uses its own right-triangle glyph, not Lucide chevron: wider and deeper (M3 8L12 17L21 8 against Lucide's m6 9 6 6 6-6), drawn at 10px with 4px stroke */
+/* Both sizes hardcoded in app.css with no token behind them, so mirrored literally */
 .highlights-sidebar-content .highlight-group-chevron {
   width: var(--icon-s);
   height: var(--icon-s);
@@ -229,12 +229,12 @@
   mask-repeat: no-repeat;
 }
 
-/* ========================================================================
-   Highlight cards
-   ======================================================================== */
+/* ----------------------------------------- */
+/* Highlight cards */
+/* ----------------------------------------- */
 
-/* NEVER clip this card: plugin builds its hover color picker INSIDE it, absolutely positioned at left: -5px and vertically centred, so overflow: hidden cuts the outer swatches and their hit area */
-/* Left corners sit inside the plugin's 5px color stripe, so their inner radius is that much smaller */
+/* NEVER clip this card: Plugin builds its hover color picker INSIDE it, absolutely positioned at left: -5px and vertically centered, so overflow: hidden cuts outer swatches and their hit area */
+/* Left corners sit inside plugin's 5px color stripe, so their inner radius is that much smaller */
 .highlights-list-area .highlight-item-card {
   --snip-card-radius-inner-left: calc(var(--radius-m) - 5px);
 
@@ -243,25 +243,25 @@
 }
 
 /* Card shadow and selection ring share one box-shadow property, and every selected variant ends with var(--shadow-s) */
-/* Neutralizing the token drops shadows while leaving rings intact, and keeps working when plugin adds new highlight colors */
-/* Scoped to the list area so floating dropdowns in the toolbar above keep their own elevation */
+/* Neutralizing token drops shadows while leaving rings intact, and keeps working when plugin adds new highlight colors */
+/* Scoped to list area so floating dropdowns in toolbar above keep their own elevation */
 .highlights-list-area {
   --shadow-s: 0 0 0 0 transparent;
 }
 
-/* Footer reads as a separate panel because of its own top rule; card is one surface */
-/* Quote's 10px bottom padding plus the footer's own top padding also opened a 16px gap between them */
+/* Footer reads as separate panel because of its own top rule; card is one surface */
+/* Quote's 10px bottom padding plus footer's own top padding also opened 16px gap between them */
 .highlights-list-area .highlight-actions {
   border-top: none;
 }
 
-/* Highlight text keeps the plugin's own --text-normal, unlike native's muted search excerpt: it reads as primary content here, not as a preview of something else */
+/* Highlight text keeps plugin's own --text-normal, unlike native's muted search excerpt: it reads as primary content here, not as preview of something else */
 .highlights-list-area .highlight-quote {
   padding-bottom: var(--size-4-1);
   border-radius: var(--snip-card-radius-inner-left) var(--radius-m) 0 0;
 }
 
-/* Children paint their own hover backgrounds and each hardcodes a partial 6px rounding that does not match the card, so every corner they cover is restated */
+/* Children paint their own hover backgrounds and each hardcodes partial 6px rounding that does not match card, so every corner they cover is restated */
 .highlights-list-area .highlight-comments,
 .highlights-list-area .highlight-actions:last-child {
   border-radius: 0 0 var(--radius-m) var(--snip-card-radius-inner-left);
@@ -273,8 +273,8 @@
   border-radius: 0 0 var(--radius-m) 0;
 }
 
-/* Plugin only lights the quote on hover, so quote and footer respond as two separate elements */
-/* Scoped to direct children so a comments block keeps its own independent hover */
+/* Plugin only lights quote on hover, so quote and footer respond as two separate elements */
+/* Scoped to direct children so comments block keeps its own independent hover */
 /* Last alternative lights quote while actions block after it is hovered: quote then sits second-to-last among quote and hovered actions */
 .highlights-list-area
   .highlight-item-card
@@ -287,33 +287,30 @@
   background-color: var(--background-modifier-hover);
 }
 
-/* ========================================================================
-   Typography scale
-   ======================================================================== */
+/* ----------------------------------------- */
+/* Typography scale */
+/* ----------------------------------------- */
 
 /* Plugin writes card typography as inline --sh-* properties on body, fed by its own font size settings */
-/* Declaring them here wins without !important: the inline style sets body, this sets a descendant, so the subtree resolves to these */
-/* Trade-off: the plugin's own font size and weight settings no longer reach this pane */
-/* Comment and details sizes match the plugin's own fallback tokens; quote size and both weights deliberately diverge from theirs */
+/* Declaring them here wins without !important: inline style sets body, this sets descendant, so subtree resolves to these */
+/* Trade-off: Plugin's own font size and weight settings no longer reach this pane */
+/* Comment and details sizes match plugin's own fallback tokens; quote size and highlight weight deliberately diverge from theirs */
 .highlights-sidebar-content {
-  /* Highlight text sits a step above its own metadata, mirroring native's 13px title over 12px excerpt */
+  /* Highlight text sits one step above its own metadata, mirroring native's 13px title over 12px excerpt */
   --sh-quote-font-size: var(--font-ui-small);
   --sh-comment-font-size: var(--font-ui-smaller);
   --sh-details-font-size: var(--font-ui-smaller);
 
-  /* 400 chosen over the plugin's own --font-light fallback, to match native search-result title weight */
+  /* 400 chosen over plugin's own --font-light fallback, to match native search-result title weight */
   --sh-highlight-font-weight: var(--font-normal);
-  --sh-task-font-weight: var(--font-normal);
 }
 
 /* Plugin hardcodes numeric weights; Obsidian defines exact equivalents, so these map 1:1 with no visual change */
-.highlights-sidebar-content .highlight-add-comment-line,
-.highlights-sidebar-content .task-section-ellipsis {
+.highlights-sidebar-content .highlight-add-comment-line {
   font-weight: var(--font-normal);
 }
 
-.highlights-sidebar-content .pagination-info-compact,
-.highlights-sidebar-content .task-section-header {
+.highlights-sidebar-content .pagination-info-compact {
   font-weight: var(--font-medium);
 }
 
@@ -321,20 +318,20 @@
   font-weight: var(--font-semibold);
 }
 
-/* Left unscoped deliberately: plugin appends its dropdown menu to document.body, so it never sits inside the pane container */
+/* Left unscoped deliberately: plugin appends its dropdown menu to document.body, so it never sits inside pane container */
 .highlights-dropdown-heading {
   font-weight: var(--font-semibold);
 }
 
-/* ========================================================================
-   Icon scale
-   ======================================================================== */
+/* ----------------------------------------- */
+/* Icon scale */
+/* ----------------------------------------- */
 
 /* Plugin hardcodes every icon dimension in px. Obsidian pairs each size token with its own stroke token, consumed by svg.svg-icon { width/height: var(--icon-size); stroke-width: var(--icon-stroke) } */
-/* Set directly on the glyph rather than via --icon-size, since the plugin's own px rules outrank that base rule */
-/* Containers carry their own fixed box and flex the glyph, so both must resize or the icon squashes */
+/* Set directly on glyph rather than via --icon-size, since plugin's own px rules outrank that svg.svg-icon rule */
+/* Containers carry their own fixed box and flex glyph, so both must resize or icon squashes */
 
-/* xs — count glyphs (were 10px), add-comment glyph (was 12px), copy and task glyphs (already 14px) */
+/* xs — count glyphs (were 10px), add-comment glyph (was 12px), copy glyph (already 14px) */
 .highlights-sidebar-content .line-icon,
 .highlights-sidebar-content .comment-icon,
 .highlights-sidebar-content .group-tag-icon,
@@ -343,56 +340,27 @@
   height: var(--icon-xs);
 }
 
-/* Delete button's own 20px circle is a hit target rather than an icon box, so only its glyph is retokenized */
+/* Delete button's own 20px circle is hit target rather than icon box, so only its glyph retokenized */
 .highlights-sidebar-content .line-icon svg,
 .highlights-sidebar-content .comment-icon svg,
 .highlights-sidebar-content .group-tag-icon svg,
 .highlights-sidebar-content .highlight-add-comment-icon svg,
 .highlights-sidebar-content .collection-delete-btn svg,
-.highlights-sidebar-content .highlight-quote-copy-button .copy-icon svg,
-.highlights-sidebar-content .task-filename-icon svg,
-.highlights-sidebar-content .task-parent-icon svg {
+.highlights-sidebar-content .highlight-quote-copy-button .copy-icon svg {
   flex: 0 0 auto;
   width: var(--icon-xs);
   height: var(--icon-xs);
   stroke-width: var(--icon-xs-stroke-width);
 }
 
-/* s — task action buttons (already 16px) */
-.highlights-sidebar-content .task-flag-button svg,
-.highlights-sidebar-content .task-calendar-button svg {
-  flex: 0 0 auto;
-  width: var(--icon-s);
-  height: var(--icon-s);
-  stroke-width: var(--icon-s-stroke-width);
-}
+/* ----------------------------------------- */
+/* Mask sources */
+/* ----------------------------------------- */
 
-/* m — task checkbox and progress ring, nearest step below their hardcoded 20px */
-/* --checkbox-size would be semantically closer for the checkbox, but resolves to 14px here and would shrink a tap target */
-.highlights-sidebar-content .task-checkbox,
-.highlights-sidebar-content .task-progress-circle-container {
-  width: var(--icon-m);
-  height: var(--icon-m);
-}
-
-.highlights-sidebar-content .task-checkbox svg,
-.highlights-sidebar-content
-  .task-progress-circle-container.task-progress-complete
-  svg {
-  flex: 0 0 auto;
-  width: var(--icon-m);
-  height: var(--icon-m);
-  stroke-width: var(--icon-m-stroke-width);
-}
-
-/* ========================================================================
-   Mask sources
-   ======================================================================== */
-
-/* Mask images render as isolated documents, so paint is baked to a literal; only alpha matters for match-source masking */
-/* The two loupes differ only in stroke: the toolbar one matches --icon-stroke on nav buttons, the field one is verbatim from Obsidian's .search-input-container:before */
+/* Mask images render as isolated documents, so paint baked to literal; only alpha matters for match-source masking */
+/* Two loupes differ only in stroke: toolbar one matches --icon-stroke on nav buttons, field one verbatim from Obsidian's .search-input-container:before */
 body {
-  --snip-loupe-toolbar: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line></svg>");
-  --snip-loupe-field: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line></svg>");
-  --snip-collapse-triangle: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8L12 17L21 8'/></svg>");
+  --snip-loupe-toolbar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
+  --snip-loupe-field: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
+  --snip-collapse-triangle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8L12 17L21 8'/%3E%3C/svg%3E");
 }

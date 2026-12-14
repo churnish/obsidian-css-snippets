@@ -1,4 +1,4 @@
-/* Streamline Properties panel: Rename label, hide clutter, replace empty placeholders */
+/* Streamline Properties: Replace label with info icon, hide Read view clutter, replace empty placeholders with ellipsis, shorten Add property button label */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
@@ -6,45 +6,7 @@
 /* 'Properties' label modifications */
 /* ----------------------------------------- */
 
-/* Hide when unfolded (desktop)
-body:not(.is-mobile) .metadata-properties-heading:not(.is-collapsed) .metadata-properties-title {
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-*/
-
-/* ----------------------------------------- */
-
-/* Show on hover when unfolded (desktop)
-body:not(.is-mobile) .metadata-properties-heading:not(.is-collapsed):hover .metadata-properties-title {
-    opacity: 1;
-}
-*/
-
-/* ----------------------------------------- */
-
-/* Always show when folded
-body:not(.is-mobile) .metadata-properties-heading.is-collapsed .metadata-properties-title {
-    opacity: 1;
-}
-*/
-
-/* ----------------------------------------- */
-
-/* Replace 'Properties' label with 'YAML' 
-.metadata-properties-title {
-    font-size: 0;
-}
-
-.metadata-properties-title::before {
-    content: "YAML";
-    font-size: 1rem;
-}*/
-
-/* ----------------------------------------- */
-
 /* Replace 'Properties' label with Lucide info icon */
-
 .metadata-properties-title {
   font-size: 0;
 }
@@ -55,12 +17,9 @@ body:not(.is-mobile) .metadata-properties-heading.is-collapsed .metadata-propert
   width: 16px;
   height: 16px;
   background-color: var(--text-muted);
-  mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='12' cy='12' r='10'%3e%3c/circle%3e%3cpath d='M12 16v-4'%3e%3c/path%3e%3cpath d='M12 8h.01'%3e%3c/path%3e%3c/svg%3e");
-  -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='12' cy='12' r='10'%3e%3c/circle%3e%3cpath d='M12 16v-4'%3e%3c/path%3e%3cpath d='M12 8h.01'%3e%3c/path%3e%3c/svg%3e");
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cpath d='M12 16v-4'%3E%3C/path%3E%3Cpath d='M12 8h.01'%3E%3C/path%3E%3C/svg%3E");
   mask-size: contain;
-  -webkit-mask-size: contain;
   mask-repeat: no-repeat;
-  -webkit-mask-repeat: no-repeat;
   font-size: 1rem;
   vertical-align: middle;
 }
@@ -71,7 +30,7 @@ body:not(.is-mobile) .metadata-properties-heading.is-collapsed .metadata-propert
 
 /* Hide all x buttons */
 .markdown-reading-view .multi-select-pill-remove-button {
-  display: none !important;
+  display: none;
 }
 .markdown-reading-view
   .metadata-property
@@ -79,8 +38,6 @@ body:not(.is-mobile) .metadata-properties-heading.is-collapsed .metadata-propert
   .multi-select-pill {
   padding-right: 0.65em;
 }
-
-/* ----------------------------------------- */
 
 /* Hide 'Add property' button */
 .markdown-preview-section
@@ -91,8 +48,6 @@ body:not(.is-mobile) .metadata-properties-heading.is-collapsed .metadata-propert
   display: none;
 }
 
-/* ----------------------------------------- */
-
 /* Hide property icons */
 .markdown-reading-view .metadata-property-icon {
   display: none;
@@ -102,22 +57,6 @@ body:not(.is-mobile) .metadata-properties-heading.is-collapsed .metadata-propert
 /* Miscellaneous */
 /* ----------------------------------------- */
 
-/* Reduce margin above Properties section
-.metadata-container {
-    margin-top: -1em;
-}
-*/
-
-/* ----------------------------------------- */
-
-/* Hide property icons in all views
-.metadata-property-icon {
-    display: none;
-}
-*/
-
-/* ----------------------------------------- */
-
 /* Replace 'Empty' placeholder with ellipsis (…) */
 .metadata-input-longtext[placeholder="Empty"]:empty::before,
 .multi-select-input[placeholder="Empty"]:empty::before {
@@ -125,6 +64,7 @@ body:not(.is-mobile) .metadata-properties-heading.is-collapsed .metadata-propert
   color: var(--text-faint);
 }
 
+/* Containing block for ellipsis below */
 .metadata-property-value {
   position: relative;
 }
@@ -138,20 +78,21 @@ body:not(.is-mobile) .metadata-properties-heading.is-collapsed .metadata-propert
   )::before {
   content: "…";
   position: absolute;
-  left: 7.25px;
+  /* Same font size and left edge as ellipsis of text properties, which sits at start of input text, 8px in. Value cell's own font size would draw it larger */
+  left: 8px;
   top: 50%;
   transform: translateY(-50%);
+  font-size: var(--metadata-input-font-size);
   color: var(--text-faint);
 }
 
-/* ----------------------------------------- */
-
 /* Shorten 'Add property' button label to 'Add' */
+/* Label removed rather than hidden, since hidden text still holds its full width; button's own ::after draws Add, with label's end padding */
 .metadata-add-button .text-button-label {
-  visibility: hidden;
+  display: none;
 }
 
-.metadata-add-button .text-button-label::before {
+.metadata-add-button::after {
   content: "Add";
-  visibility: visible;
+  padding-inline-end: var(--size-2-1);
 }

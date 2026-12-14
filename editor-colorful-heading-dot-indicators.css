@@ -4,6 +4,7 @@
 
 /* Extracted from Baseline theme: https://github.com/aaaaalexis/obsidian-baseline | MIT License, Copyright (c) 2025 aaaaalexis */
 
+/* !important beats native Edit view rule .markdown-source-view.mod-cm6 .cm-fold-indicator .collapse-indicator, which outranks second selector */
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6) .heading-collapse-indicator,
 .cm-line.HyperMD-header .collapse-indicator {
   opacity: 1 !important;
@@ -15,7 +16,7 @@
   svg.svg-icon,
 .cm-line.HyperMD-header .collapse-indicator svg.svg-icon {
   border-radius: 100vh;
-  background-color: var(--dot-color);
+  background-color: var(--snip-heading-dot-color);
 }
 
 .markdown-rendered
@@ -29,32 +30,32 @@
 
 .markdown-rendered h1 .heading-collapse-indicator svg.svg-icon,
 .HyperMD-header-1 .collapse-indicator svg.svg-icon {
-  --dot-color: var(--text-faint);
+  --snip-heading-dot-color: var(--text-faint);
 }
 
 .markdown-rendered h2 .heading-collapse-indicator svg.svg-icon,
 .HyperMD-header-2 .collapse-indicator svg.svg-icon {
-  --dot-color: var(--h2-color, var(--color-red));
+  --snip-heading-dot-color: var(--h2-color, var(--color-red));
 }
 
 .markdown-rendered h3 .heading-collapse-indicator svg.svg-icon,
 .HyperMD-header-3 .collapse-indicator svg.svg-icon {
-  --dot-color: var(--h3-color, var(--color-yellow));
+  --snip-heading-dot-color: var(--h3-color, var(--color-yellow));
 }
 
 .markdown-rendered h4 .heading-collapse-indicator svg.svg-icon,
 .HyperMD-header-4 .collapse-indicator svg.svg-icon {
-  --dot-color: var(--h4-color, var(--color-green));
+  --snip-heading-dot-color: var(--h4-color, var(--color-green));
 }
 
 .markdown-rendered h5 .heading-collapse-indicator svg.svg-icon,
 .HyperMD-header-5 .collapse-indicator svg.svg-icon {
-  --dot-color: var(--h5-color, var(--color-blue));
+  --snip-heading-dot-color: var(--h5-color, var(--color-blue));
 }
 
 .markdown-rendered h6 .heading-collapse-indicator svg.svg-icon,
 .HyperMD-header-6 .collapse-indicator svg.svg-icon {
-  --dot-color: var(--h6-color, var(--color-purple));
+  --snip-heading-dot-color: var(--h6-color, var(--color-purple));
 }
 
 .markdown-rendered
@@ -63,7 +64,7 @@
   svg.svg-icon,
 .cm-line.HyperMD-header .collapse-indicator.is-collapsed svg.svg-icon {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--dot-color);
+  box-shadow: inset 0 0 0 1.5px var(--snip-heading-dot-color);
 }
 
 /* Indicator positioned absolutely, so hiding it leaves heading text in place */

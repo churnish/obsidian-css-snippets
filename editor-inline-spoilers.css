@@ -1,4 +1,4 @@
-/* Inline spoiler tags: hidden text revealed on click/focus */
+/* Hide text in spoiler-class elements until clicked or focused */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
@@ -11,7 +11,9 @@
   border-radius: var(--radius-s);
   cursor: pointer;
   outline: none;
-  transition: all 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .spoiler:focus {
@@ -20,11 +22,13 @@
 }
 
 /* Fix for nested elements like links */
+/* !important beats native link color rules such as .markdown-rendered .internal-link, which outrank these selectors */
 .spoiler > *,
 .spoiler > *:hover {
   color: transparent !important;
 }
 
+/* !important beats same native link color rules as rule above */
 .spoiler:focus > *,
 .spoiler:focus > *:hover {
   color: var(--text-accent) !important;
@@ -33,5 +37,5 @@
 /* Underline links */
 .spoiler:focus a.internal-link,
 .spoiler:focus a.external-link {
-  text-decoration: underline !important;
+  text-decoration: underline;
 }

@@ -2,7 +2,7 @@
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-/* Excludes Quick Switcher++ hotkey badges, which keep their own plugin-native style */
+/* Excludes suggestion hotkey hints in Command palette and Quick Switcher++, which keep their own style */
 kbd:not(.suggestion-hotkey) {
   align-items: center;
   border: 1px solid #bcc2c8;

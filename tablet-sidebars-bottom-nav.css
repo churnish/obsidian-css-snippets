@@ -4,9 +4,8 @@
 
 /* Tablet gate: See AGENTS.md Device gates */
 @media (any-pointer: coarse) and (min-device-width: 600px) and (min-device-height: 600px) {
-  body.is-tablet
-    .workspace-drawer-active-tab-container
-    > .workspace-drawer-tab-options {
+  /* Copies native phone rule, which moves tab switcher below active view */
+  body.is-tablet .workspace-drawer-tab-bar {
     order: 2;
   }
 
@@ -14,27 +13,47 @@
     padding-top: 0;
   }
 
+  /* Matches top margin of unpinned drawers */
   body.is-tablet .workspace-drawer.is-pinned .workspace-drawer-inner {
-    padding-top: 32px;
+    padding-top: var(--size-4-8);
   }
 
+  /* Position and z-index copy native phone rule for drawer nav buttons */
   body.is-tablet .workspace-drawer .nav-buttons-container {
     position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
     z-index: 1;
-    background-color: var(--modal-background);
   }
 
-  body.is-tablet .workspace-drawer.is-pinned .nav-buttons-container {
-    background-color: var(--mobile-sidebar-background);
-  }
-
+  /* Copies native phone rule, which anchors tab list to drawer bottom */
   body.is-tablet .workspace-drawer .workspace-drawer-tab-options-list {
     padding-top: var(--size-4-2);
     padding-bottom: var(--touch-size-l);
     bottom: 0;
     top: unset;
+  }
+
+  /* Copies native phone rules for floating navigation: Room below last item and fade above nav buttons */
+  body.is-tablet.is-floating-nav
+    .workspace-drawer
+    .workspace-leaf-content
+    .nav-header:not(.mod-no-buttons)
+    ~ div:last-child {
+    padding-bottom: 96px;
+  }
+
+  body.is-tablet.is-floating-nav
+    .workspace-drawer
+    .nav-header:not(.mod-no-buttons)
+    > .nav-buttons-container::after {
+    top: auto;
+    height: 120px;
+    background: linear-gradient(
+      to top,
+      var(--mobile-sidebar-background) 30%,
+      transparent
+    );
   }
 }

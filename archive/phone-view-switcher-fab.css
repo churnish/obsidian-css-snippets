@@ -1,0 +1,122 @@
+/* Floating mode-switch button on phone */
+
+/* Source: https://github.com/churnish/obsidian-css-snippets */
+
+/* Extracted from Baseline theme: https://github.com/aaaaalexis/obsidian-baseline | MIT License, Copyright (c) 2025 aaaaalexis */
+
+/* Phone gate: See AGENTS.md Device gates */
+@media (any-pointer: coarse) and (not ((min-width: 600px) and (min-height: 600px))) {
+  body.is-phone {
+    --snip-fab-keyboard-spacing: 8px;
+    --snip-fab-size: 48px;
+
+    & .workspace-leaf-content[data-type="markdown"] {
+      & .view-actions {
+        backdrop-filter: none;
+        position: relative;
+      }
+
+      /* Re-frost pill via pseudo-element (child box, not ancestor of fixed mode-switch button) to avoid containing-block trap. Omit brightness from core frost value: native icon and ::after layers already supply it, so stacking here over-brightens pill. */
+      & .view-actions::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        -webkit-backdrop-filter: blur(6px) saturate(1.5);
+        backdrop-filter: blur(6px) saturate(1.5);
+        pointer-events: none;
+      }
+
+      /* Second-to-last view action is mode switch (.mod-view-mode); More options comes last */
+      & .view-actions button:nth-last-child(2) {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        margin-right: var(--size-4-3);
+        margin-bottom: var(--navbar-bottom-offset);
+        width: var(--snip-fab-size);
+        height: var(--snip-fab-size);
+        border-radius: 100%;
+        corner-shape: round;
+        /* --raised-background is compound color-mix()+linear-gradient() value: needs background shorthand, background-color alone drops it as invalid. */
+        background: var(--raised-background);
+        -webkit-backdrop-filter: var(--raised-blur);
+        backdrop-filter: var(--raised-blur);
+        border: none;
+        box-shadow: var(--shadow-xs);
+        color: var(--text-normal);
+        /* Mirror native mobile navbar hide/show timing so button slides and fades in lockstep. Values hardcoded because theme exposes no variable for them. */
+        transition:
+          opacity 0.2s ease-in-out,
+          margin-bottom 0.25s ease-in-out,
+          transform 0.3s ease-out;
+      }
+
+      &[data-mode="source"] .view-actions button:nth-last-child(2) {
+        /* Shorthand resets background-image to none, clearing gradient of rule above instead of layering accent color under it. */
+        background: rgb(from var(--interactive-accent) r g b / 95%);
+        /* Matches Baseline's own native glyph color: light but still accent-tinted, not neutral white. */
+        color: oklch(from var(--interactive-accent) 0.95 c h);
+        /* For snippets that draw glyph as ::before mask colored by --icon-color rather than currentColor, such as archived tab-title-bar-switch-view-button-reflects-current-view.css, which color alone does not reach. */
+        --icon-color: oklch(from var(--interactive-accent) 0.95 c h);
+      }
+
+      & .view-header {
+        top: 0;
+        transition:
+          top 0.3s ease-in-out,
+          opacity 0.2s ease-in-out;
+      }
+    }
+
+    &.mod-toolbar-open
+      .workspace-leaf-content[data-type="markdown"]
+      .view-actions
+      button:nth-last-child(2) {
+      width: var(--touch-size-m);
+      height: var(--touch-size-m);
+      margin-right: var(--snip-fab-keyboard-spacing);
+      margin-bottom: var(--snip-fab-keyboard-spacing);
+    }
+
+    /* Hide button while keyboard open outside editor (e.g., tab title bar rename). Pinned margin prevents fly-up from ballooned navbar bottom offset. */
+    html[style*="--keyboard-height"]:not([style*="--keyboard-height: 0px"])
+      &:not(.mod-toolbar-open)
+      .workspace-leaf-content[data-type="markdown"]
+      .view-actions
+      button:nth-last-child(2) {
+      margin-bottom: var(--snip-fab-keyboard-spacing);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &.auto-full-screen.is-hidden-nav
+      .workspace-leaf-content[data-type="markdown"] {
+      & .view-actions button:nth-last-child(2) {
+        margin-bottom: 0;
+        transform: translateY(100%);
+        opacity: 0;
+      }
+
+      & .view-header {
+        transform: none;
+        top: calc(var(--hidden-nav-offset) * -1);
+      }
+    }
+
+    /* Key on visible main-area leaf, not active one: touching open sidebar activates sidebar leaf, which would flip navbar to native centered layout mid-slide. Selected tab header carries visible leaf's view type even while phone hides tab bar. */
+    /* Never test style attribute inside :has(): Chromium then restyles thousands of elements on every inline-style write anywhere, freezing desktop PDF text layers for seconds on each pane resize. */
+    &.is-floating-nav:has(
+        .mod-root .workspace-tab-header.is-active[data-type="markdown"]
+      )
+      .mobile-navbar {
+      width: auto;
+      /* Lift native 316px floating navbar cap: on phones wider than about 396px, cap stops navbar short of button and widens gap. */
+      max-width: none;
+      margin-left: var(--size-4-3);
+      /* 8px: gap between navbar and button, as in Baseline; separate from --snip-fab-keyboard-spacing, button's inset while keyboard toolbar open */
+      margin-right: calc(8px + var(--snip-fab-size) + var(--size-4-3));
+    }
+  }
+}

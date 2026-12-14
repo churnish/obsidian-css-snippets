@@ -1,8 +1,8 @@
-/* Centers images and media embeds horizontally, excluding list items and card link favicons */
+/* Center images and media embeds via center-images cssclass, excluding list items */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-.center-images :is(.media-embed, img):not(li *, .auto-card-link-favicon) {
+.center-images :is(.media-embed, img):not(li *) {
   display: block;
   margin-left: auto;
   margin-right: auto;

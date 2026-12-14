@@ -4,6 +4,7 @@
 
 /* Extracted from Obsidian Forum: https://forum.obsidian.md/t/removing-left-padding-on-editing-view-in-default-theme-css-snippet/54936 */
 
+/* !important beats inline position: sticky that CodeMirror sets on gutters */
 .markdown-source-view.mod-cm6 .cm-gutters {
   position: absolute !important;
   z-index: 0;

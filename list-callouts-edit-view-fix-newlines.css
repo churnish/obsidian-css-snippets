@@ -1,161 +1,80 @@
-/* List Callouts: Fix Edit view — match newline rendering to Read view */
+/* List Callouts Improved: Fix Edit view — match newline rendering to Read view */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-/* List Callouts hardcodes inline styling for colors
-* so we cannot access previous element's inline style.
-* You will have to manually put them in here */
-
-/* Our color variables */
+/* Plugin writes each callout's color as inline --lc-callout-color on callout's own line, which following continuation line cannot read, so colors below repeat plugin's color settings by hand */
 
 .markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="✏️"]
+  .lc-list-callout:is(
+    [data-callout="✏️"],
+    [data-callout="⚠️"],
+    [data-callout="⚡️"],
+    [data-callout="🪄"],
+    [data-callout="🌟"],
+    [data-callout="💫"],
+    [data-callout="💡"],
+    [data-callout="👎"]
+  )
   + div.cm-line.HyperMD-list-line-nobullet {
   --lc-callout-color: 229, 181, 103;
 }
 
 .markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="📋"]
+  .lc-list-callout:is([data-callout="📋"], [data-callout="🔥"])
   + div.cm-line.HyperMD-list-line-nobullet {
   --lc-callout-color: 213, 118, 63;
 }
 
 .markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="ℹ️"]
+  .lc-list-callout:is(
+    [data-callout="ℹ️"],
+    [data-callout="🔷"],
+    [data-callout="🔄"]
+  )
   + div.cm-line.HyperMD-list-line-nobullet {
   --lc-callout-color: 108, 153, 187;
 }
 
 .markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="✔️"]
+  .lc-list-callout:is(
+    [data-callout="✔️"],
+    [data-callout="🗨️"],
+    [data-callout="💭"],
+    [data-callout="🔬"],
+    [data-callout="🤍"]
+  )
   + div.cm-line.HyperMD-list-line-nobullet {
   --lc-callout-color: 158, 158, 158;
 }
 
 .markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="🔥"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 213, 118, 63;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="✅"]
+  .lc-list-callout:is(
+    [data-callout="✅"],
+    [data-callout="🪲"],
+    [data-callout="🧩"],
+    [data-callout="💚"]
+  )
   + div.cm-line.HyperMD-list-line-nobullet {
   --lc-callout-color: 168, 195, 115;
 }
 
 .markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="❓"]
+  .lc-list-callout:is(
+    [data-callout="❓"],
+    [data-callout="❌"],
+    [data-callout="💔"]
+  )
   + div.cm-line.HyperMD-list-line-nobullet {
   --lc-callout-color: 208, 66, 85;
 }
 
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="⚠️"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 229, 181, 103;
+/* Tint alpha, stronger in dark mode */
+.markdown-source-view.is-live-preview.mod-cm6 {
+  --snip-lc-tint-alpha: 0.1;
 }
 
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="❌"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 208, 66, 85;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="⚡️"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 229, 181, 103;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="🪲"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 168, 195, 115;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="🔘"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 158, 158, 158;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="🗨️"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 158, 158, 158;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="🪄"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 229, 181, 103;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="🧩"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 168, 195, 115;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="🌟"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 229, 181, 103;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="💭"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 158, 158, 158;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="💫"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 229, 181, 103;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="🔬"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 158, 158, 158;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="💚"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 168, 195, 115;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="💔"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 208, 66, 85;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="🤍"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 158, 158, 158;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="🔄"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 108, 153, 187;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="💡"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 229, 181, 103;
-}
-
-.markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout[data-callout="👎"]
-  + div.cm-line.HyperMD-list-line-nobullet {
-  --lc-callout-color: 229, 181, 103;
+.theme-dark .markdown-source-view.is-live-preview.mod-cm6 {
+  --snip-lc-tint-alpha: 0.15;
 }
 
 /* No padding or curved border between lines to make it look seamless */
@@ -175,8 +94,7 @@
   border-bottom-left-radius: 0px !important;
 }
 
-/* Fixing weird offset (kind of) */
-
+/* Partly fix continuation line offset */
 .markdown-source-view.is-live-preview.mod-cm6
   .lc-list-callout
   + div.cm-line.HyperMD-list-line-nobullet:has(span.cm-list-1) {
@@ -189,35 +107,23 @@
   .lc-list-callout
   + div.cm-line.HyperMD-list-line-nobullet
   > span.cm-hmd-list-indent {
+  /* 5px approximates indent offset Obsidian derives from character width; adjust if tint misaligns */
   margin-left: 5px;
-  /* You will probably have to adjust above. Set somewhere in app.js
-    * and I do not feel like deconstructing where it gets number from, but it
-    * has something to do with character width. */
 
-  background-color: rgba(var(--lc-callout-color), 0.1);
+  /* Neutral gray fallback for character with no color block above, so its continuation line still gets tint */
+  background-color: rgba(
+    var(--lc-callout-color, 158, 158, 158),
+    var(--snip-lc-tint-alpha)
+  );
 }
 
 .markdown-source-view.is-live-preview.mod-cm6
   .lc-list-callout
   + div.cm-line.HyperMD-list-line-nobullet
   > span.cm-list-1 {
-  background-color: rgba(var(--lc-callout-color), 0.1);
+  background-color: rgba(
+    var(--lc-callout-color, 158, 158, 158),
+    var(--snip-lc-tint-alpha)
+  );
   flex-grow: 2;
-}
-
-/* Dark mode support */
-.theme-dark
-  .markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout
-  + div.cm-line.HyperMD-list-line-nobullet
-  > span.cm-hmd-list-indent {
-  background-color: rgba(var(--lc-callout-color), 0.15);
-}
-
-.theme-dark
-  .markdown-source-view.is-live-preview.mod-cm6
-  .lc-list-callout
-  + div.cm-line.HyperMD-list-line-nobullet
-  > span.cm-list-1 {
-  background-color: rgba(var(--lc-callout-color), 0.15);
 }

@@ -2,9 +2,9 @@
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-/* Adapted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
+/* Extracted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
 
-/* Modified: Single-tag searches skipped */
+/* Single-tag searches skipped, unlike Minimal */
 
 /* Read view only: Edit view keeps link address out of any attribute, so CSS cannot tell search links apart there */
 

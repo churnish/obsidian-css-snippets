@@ -2,9 +2,9 @@
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-/* Adapted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
+/* Extracted from Minimal theme: https://github.com/kepano/obsidian-minimal | MIT License, Copyright (c) 2020-2024 Steph Ango (@kepano) */
 
-/* Modified: Adds Bases cover dimming on top of Minimal image dimming */
+/* Bases cover dimming added on top of Minimal image dimming */
 
 :root {
   --image-muted: 0.7;
@@ -32,9 +32,9 @@
 
 /* Dim Bases card cover images in dark mode, restore on hover */
 .theme-dark .bases-cards-cover {
-  opacity: var(--image-muted) !important;
+  opacity: var(--image-muted);
   transition: opacity 0.25s linear;
 }
 .theme-dark .bases-cards-cover:hover {
-  opacity: 1 !important;
+  opacity: 1;
 }

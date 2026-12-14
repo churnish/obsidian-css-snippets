@@ -1,8 +1,8 @@
-/* Sidebar Highlights: Use accent color for UI flash highlights and search result highlighting, natively and in plugin panes */
+/* Use accent color for UI flash highlights and search result highlighting, natively and in Sidebar Highlights and Tasks pane */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-/* Single source for the tint, so alpha changes in one place rather than three */
+/* Single source for tint, so alpha changes in one place rather than three */
 body {
   --snip-accent-highlight-bg: hsla(
     var(--accent-h),
@@ -12,17 +12,17 @@ body {
   );
 }
 
-/* Only background-color changes here, so transitioning all properties makes the style system watch every animatable property while the class is present */
+/* Only background-color changes here, so transitioning all properties makes style system watch every animatable property while class is present */
 .is-flashing {
   transition: background-color 0.25s ease;
   background-color: var(--snip-accent-highlight-bg) !important;
 }
 
 .search-result-container {
-  --text-highlight-bg: var(--snip-accent-highlight-bg) !important;
+  --text-highlight-bg: var(--snip-accent-highlight-bg);
 }
 
-/* Sidebar Highlights cannot take the same --text-highlight-bg redefinition: it reuses that variable for .cm-highlight, which renders real ==highlight== content rather than a search match, so match classes are targeted directly */
+/* Sidebar Highlights and Tasks cannot take same --text-highlight-bg redefinition: it reuses that variable for .cm-highlight, which renders real ==highlight== content rather than search match, so match classes targeted directly */
 .highlights-sidebar-content .search-term-highlight,
 .highlights-sidebar-content .task-search-match,
 .highlights-sidebar-content .task-search-match-tag {

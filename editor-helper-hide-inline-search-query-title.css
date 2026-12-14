@@ -2,6 +2,7 @@
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
+/* !important beats Query Control rule .workspace-leaf-content[data-type="markdown"] .internal-query .internal-query-header, which outranks this selector */
 .no-query-title .internal-query-header {
   display: none !important;
 }

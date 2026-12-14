@@ -2,12 +2,12 @@
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-/* Hide Properties when card unfocused or selected */
+/* Unfocused and selected cards render note in Read view */
 .canvas-node {
   --metadata-display-reading: none;
 }
 
-/* Hide Properties in edit mode */
+/* Card being edited renders note in Edit view inside iframe, marked .mod-inside-iframe */
 .mod-inside-iframe {
   --metadata-display-editing: none;
 }

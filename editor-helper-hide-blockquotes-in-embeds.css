@@ -1,20 +1,18 @@
-/* Hides blockquote styling in embeds via no-2bq alt tag or helper class */
+/* Hide blockquote styling in embeds via no-2bq cssclass or alt flag */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-.internal-embed:is(
-    [alt="no-2bq"],
-    [alt^="no-2bq|"],
-    [alt$="|no-2bq"],
-    [alt*="|no-2bq|"]
+:is(
+    .internal-embed:is(
+      [alt="no-2bq"],
+      [alt^="no-2bq|"],
+      [alt$="|no-2bq"],
+      [alt*="|no-2bq|"]
+    ),
+    .no-2bq .internal-embed
   )
   .markdown-rendered
   blockquote {
-  border-left: transparent;
-  padding-left: 0px;
-}
-
-.no-2bq .internal-embed .markdown-rendered blockquote {
   border-left: transparent;
   padding-left: 0px;
 }

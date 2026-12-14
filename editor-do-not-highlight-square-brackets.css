@@ -2,9 +2,10 @@
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-/* Target bare links (text inside single square brackets) */
-.cm-hmd-barelink {
-  color: inherit !important; /* Inherit text color from surrounding content */
-  text-decoration: none !important; /* Remove any link-style decoration */
-  pointer-events: none; /* Disable clickability for bare links */
+/* Target bare links (text inside single square brackets); footnote references and definition labels carry same class, so excluded */
+/* !important beats native link rules such as .cm-s-obsidian span.cm-link and its hover underline, which outrank this selector */
+.cm-hmd-barelink:not(.cm-footref, .cm-hmd-footnote) {
+  color: inherit !important;
+  text-decoration: none !important;
+  pointer-events: none;
 }

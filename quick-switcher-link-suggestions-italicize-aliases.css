@@ -3,17 +3,20 @@
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
 /* Quick Switcher++ */
-/* Scoped to title only: .qsp-suggestion-alias is set on the whole suggestion-item, so italicizing it directly also italicizes the path/tags breadcrumbs below the title */
+/* Scoped to title only: .qsp-suggestion-alias set on whole suggestion-item, so italicizing it directly also italicizes path/tags breadcrumbs below title */
 .prompt .qsp-suggestion-alias .suggestion-title {
   font-style: italic;
 }
 
 /* Vanilla Quick switcher */
-.prompt .suggestion-item.mod-complex:has([aria-label="Alias"]) {
+/* Keyed on alias flair's icon rather than its localized tooltip text; title only, as above */
+.prompt
+  .suggestion-item.mod-complex:has(.suggestion-flair > .lucide-forward)
+  .suggestion-title {
   font-style: italic;
 }
 
 /* Link suggester */
-.suggestion-item:has(.suggestion-flair[aria-label="Alias"]) .suggestion-title {
+.suggestion-item:has(.suggestion-flair > .lucide-forward) .suggestion-title {
   font-style: italic;
 }

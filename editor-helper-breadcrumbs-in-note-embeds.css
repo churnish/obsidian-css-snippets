@@ -1,8 +1,8 @@
-/* Shows breadcrumb path above note embeds via show-bc alt tag or cssclass, hidden for non-Markdown files */
+/* Show breadcrumb path above note embeds via show-bc cssclass or alt flag */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
-.internal-embed:is(
+.internal-embed.markdown-embed:is(
     [alt="show-bc"],
     [alt^="show-bc|"],
     [alt$="|show-bc"],
@@ -18,50 +18,6 @@
   white-space: normal;
   word-break: break-word;
   line-height: 1.2em;
-}
-
-/* Hide title for non-markdown files */
-:is(
-    .internal-embed:is(
-      [alt="show-bc"],
-      [alt^="show-bc|"],
-      [alt$="|show-bc"],
-      [alt*="|show-bc|"]
-    ),
-    .show-bc .internal-embed.markdown-embed
-  ):is(
-    [src$=".png"],
-    [src$=".jpg"],
-    [src$=".jpeg"],
-    [src$=".gif"],
-    [src$=".bmp"],
-    [src$=".svg"],
-    [src$=".webp"],
-    [src$=".mp3"],
-    [src$=".wav"],
-    [src$=".m4a"],
-    [src$=".ogg"],
-    [src$=".3gp"],
-    [src$=".flac"],
-    [src$=".mp4"],
-    [src$=".webm"],
-    [src$=".ogv"],
-    [src$=".mov"],
-    [src$=".mkv"],
-    [src$=".pdf"]
-  )::before {
-  display: none;
-}
-
-/* Hide .md extension */
-.internal-embed:is(
-    [alt="show-bc"],
-    [alt^="show-bc|"],
-    [alt$="|show-bc"],
-    [alt*="|show-bc|"]
-  )[src$=".md"]::before,
-.show-bc .internal-embed.markdown-embed[src$=".md"]::before {
-  content: attr(src slice(0, -3));
 }
 
 /* Ensure "Open link" button stays on top */

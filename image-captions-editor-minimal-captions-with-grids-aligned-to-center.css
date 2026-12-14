@@ -1,48 +1,51 @@
-/* Image Captions: Minimal image captions with tweaks for image grids */
+/* Image Captions: Show minimal captions under images, hide them via hide-captions cssclass and for placeholder or HEIC file-name captions, and lay out captioned rows in image-grid snippet grids */
 
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
 /* Extracted from Obsidian Forum: https://forum.obsidian.md/t/adding-caption-to-images/16431/46 */
 
 body {
-  --image-caption-gap: 16px;
+  --snip-image-caption-gap: 16px;
 }
 
-/* Core caption styling */
-.image-captions-figure {
+figure.image-captions-figure {
   padding: 0;
-  background-color: var(--bg-color) !important;
+  background-color: transparent;
+  /* !important beats inline display: none HEIC Viewer writes on figure of captioned HEIC embed */
   display: flex !important;
-  flex-direction: column !important;
-  gap: var(--image-caption-gap) !important;
+  flex-direction: column;
+  gap: var(--snip-image-caption-gap);
   /* Shrink figure to image width so caption tracks specified image size */
-  width: fit-content !important;
-  margin-inline: 0 auto !important;
+  width: fit-content;
 }
 
-.image-captions-caption {
-  margin: 0 !important;
-  padding: 0 !important;
-  background-color: var(--bg-color) !important;
+/* Tripled class outranks plugin's alignment rules */
+figure.image-captions-figure.image-captions-figure.image-captions-figure {
+  margin-inline: 0 auto;
+}
+
+figcaption.image-captions-caption {
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
   line-height: 1.5em;
   color: var(--text-faint);
   /* Zero preferred width so caption text does not inflate figure's max-content; min-width fills resolved figure width */
-  width: 0 !important;
-  min-width: 100% !important;
+  width: 0;
+  min-width: 100%;
 }
 
-/* Caption hiding options */
-.hide-captions .image-captions-caption,
-.no-cap .image-captions-caption {
+/* Caption hiding option; captioned-row layouts below skip hide-captions notes, so their grids lay out as with placeholder captions */
+.hide-captions .image-captions-caption {
   display: none;
 }
 
-/* `img` is placeholder alt text that carries a width (`![img|392](url)`), since Local Images Plus reads no width from empty alt text; Image Captions copies caption text into data-caption-text */
+/* `img` is placeholder alt text that carries width (`![img|392](url)`), since Local Images Plus reads no width from empty alt text; Image Captions copies caption text into data-caption-text */
 .image-captions-caption[data-caption-text="img"] {
   display: none;
 }
 
-/* HEIC Viewer sets each image's alt text to its file name, which Image Captions can turn into a caption; a real caption on a HEIC embed stays visible */
+/* HEIC Viewer sets each image's alt text to its file name, which Image Captions can turn into caption; real caption on HEIC embed stays visible */
 .internal-embed.file-embed
   .image-captions-caption:is(
     [data-caption-text$=".heic" i],
@@ -51,55 +54,28 @@ body {
   display: none;
 }
 
-/* Grid layout adjustments */
-.img-grid .image-embed.is-loaded {
-  display: flex !important;
-  align-items: center !important;
-  height: auto !important;
-}
-
-/* Embed with another image beside it, embed or external, sits in grid; image-grid snippet makes container grid, so container needs no rule here */
-.img-grid
-  .markdown-preview-section
-  :is(p, div):not(:has(> :not(img, .image-embed, br)))
-  > .image-embed:is(
-    :nth-child(n + 2 of img, .image-embed),
-    :nth-last-child(n + 2 of img, .image-embed)
-  )
-  img {
-  height: auto !important;
-  object-fit: var(--image-grid-fit) !important;
-}
-
-/* Cropped grids: a row with a real caption gets two grid rows, images then captions; each embed spans both as a subgrid, and its figure steps aside so image and caption land in them directly. Images share the first row, so the image-grid snippet's stretch crops them to one height as in uncaptioned rows, and each caption hangs below its own image. Contained grids (img-grid-contain) skip this: their images keep their own heights, so a shared caption row would leave a gap under shorter images. Image Captions plugin appends caption figure directly inside embed */
+/* Cropped grids: Row with real caption gets two grid rows, images then captions; each embed spans both as subgrid, and its figure steps aside so image and caption land in them directly. Images share first row, so image-grid snippet's stretch crops them to one height as in uncaptioned rows, and each caption hangs below its own image. Contained grids (img-grid-contain) skip this: their images keep their own heights, so shared caption row would leave gap under shorter images. Image Captions plugin appends caption figure directly inside embed. :not(.hide-captions *) also lifts specificity one class above image-grid snippet's grid-row-gap: 0, which loads later with equal specificity and would close caption gap */
 .markdown-preview-view:not(.no-img-grid, .img-grid-contain)
   .markdown-preview-section
   p:not(:has(> :not(img, .image-embed, br))):has(
     > .internal-embed
       > .image-captions-figure
       > .image-captions-caption:not([data-caption-text="img"])
-  ) {
-  row-gap: var(--image-caption-gap);
-}
+  ):not(.hide-captions *) {
+  row-gap: var(--snip-image-caption-gap);
 
-/* !important beats image-grid's flex embed and core figure flex above, both of which would keep image and caption in one cell */
-.markdown-preview-view:not(.no-img-grid, .img-grid-contain)
-  .markdown-preview-section
-  p:not(:has(> :not(img, .image-embed, br))):has(
-    > .internal-embed
-      > .image-captions-figure
-      > .image-captions-caption:not([data-caption-text="img"])
-  )
+  /* !important beats display: inline-block !important that editor-align-list-marker-image-embed-top.css sets on embeds in list items, which would keep image and caption in one cell */
   > .image-embed:is(
-    :nth-child(n + 2 of img, .image-embed),
-    :nth-last-child(n + 2 of img, .image-embed)
-  ) {
-  display: grid !important;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
+      :nth-child(n + 2 of img, .image-embed),
+      :nth-last-child(n + 2 of img, .image-embed)
+    ) {
+    display: grid !important;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
 }
 
-/* Gridded figures step aside so their image reaches the grid's stretch, which a figure holding it at natural height would block; in a contained grid, only figures whose caption is the hidden placeholder, since a real caption there stays in its figure right under its image */
+/* Gridded figures step aside so their image reaches grid's stretch, which figure holding it at natural height would block; in contained grid, only figures whose caption is hidden placeholder or sits in hide-captions note, since real caption there stays in its figure right under its image */
 .markdown-preview-view:not(.no-img-grid, .img-grid-contain)
   .markdown-preview-section
   :is(p, div):not(:has(> :not(img, .image-embed, br)))
@@ -115,13 +91,15 @@ body {
     :nth-child(n + 2 of img, .image-embed),
     :nth-last-child(n + 2 of img, .image-embed)
   )
-  > .image-captions-figure:has(
-    > .image-captions-caption[data-caption-text="img"]
+  > .image-captions-figure:is(
+    :has(> .image-captions-caption[data-caption-text="img"]),
+    .hide-captions *
   ) {
+  /* !important beats display: flex !important of figure.image-captions-figure rule above */
   display: contents !important;
 }
 
-/* Contained grid with a real caption: the row becomes a flex line whose cells share one baseline, and each cell's baseline is the middle of its image. A baseline-aligned line is as tall as the largest part above the baseline plus the largest part below it, so the tallest image's top is the row's top, shorter images center on it, and a caption reaching below the tallest image extends the row by only that excess. Flex, not grid: WebKit's grid reads a cell's baseline while the image is still at natural width, before the column is sized, and pushes the whole row down by the difference. Limited to paragraphs the image-grid snippet gridded (two or more embeds, outside list cards) whose only element children are embeds and line breaks */
+/* Contained grid with real caption: Row becomes flex line whose cells share one baseline, and each cell's baseline is middle of its image. Baseline-aligned line is as tall as largest part above baseline plus largest part below it, so tallest image's top is row's top, shorter images center on it, and caption reaching below tallest image extends row by only that excess. Flex, not grid: WebKit's grid reads cell's baseline while image is still at natural width, before column is sized, and pushes whole row down by difference. Limited to paragraphs image-grid snippet gridded (two or more embeds, outside list cards) whose only element children are embeds and line breaks */
 .markdown-preview-view.img-grid-contain:not(.no-img-grid)
   .markdown-preview-section
   p:not(:has(> :not(img, .image-embed, br))):has(
@@ -130,194 +108,124 @@ body {
       > .image-captions-caption:not([data-caption-text="img"])
   ):has(> .image-embed ~ .image-embed):not(
     :has(> :not(.image-embed, br))
-  ):where(:not(.list-cards.markdown-preview-view div > ul *)) {
+  ):where(
+    :not(.list-cards.markdown-preview-view div > ul *, .hide-captions *)
+  ) {
   display: flex;
+
+  /* Equal columns capped at image's own width, as grid's repeat(auto-fit, minmax(0, max-content)) gives: small images sit together at left instead of each in wide cell, and capped cell's unused share goes to others. Captions add nothing to cap, since their own width is 0. Column gap carries over, since image-grid's grid-column-gap is alias of column-gap */
+  > .image-embed {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: max-content;
+  }
+  /* Block, not image-grid's flex: block cell takes its baseline from its first line, which holds image, while flex cell would take it from image's bottom edge */
+  > .image-embed:is(
+      :nth-child(n + 2 of img, .image-embed),
+      :nth-last-child(n + 2 of img, .image-embed)
+    ) {
+    display: block;
+    align-self: baseline;
+
+    /* Inline image with its middle on line's baseline (offset by half x-height, equal in every cell, so it cancels out); display guards against theme making images blocks, which would leave cell without line */
+    img {
+      display: inline;
+      vertical-align: middle;
+    }
+    /* Real-caption figure: Block instead of flex column, so image stays on cell's first line and caption follows as block */
+    > .image-captions-figure:has(
+        > .image-captions-caption:not([data-caption-text="img"])
+      ) {
+      /* !important beats display: flex !important of figure.image-captions-figure rule above */
+      display: block !important;
+    }
+    /* Block overrides plugin's table-caption, which would build table inside block figure; margin replaces flex gap block figure no longer has */
+    > .image-captions-figure
+      > .image-captions-caption:not([data-caption-text="img"]) {
+      display: block;
+      margin-block-start: var(--snip-image-caption-gap);
+    }
+  }
 }
 
-/* Equal columns capped at the image's own width, as the grid's repeat(auto-fit, minmax(0, max-content)) gives: small images sit together at the left instead of each in a wide cell, and a capped cell's unused share goes to the others. Captions add nothing to the cap, since their own width is 0. Column gap carries over, since image-grid's grid-column-gap is an alias of column-gap */
+/* Contained grid with real caption that also holds anything but embeds, such as external image: bare img has no wrapper to carry baseline, so flex row above cannot center it. Each cell centers its image together with its caption as one block instead, which adds no empty space but leaves captioned short image off tallest image's middle by half its caption block. Stretched images would center their picture across captioned cell's caption too, so images keep their own height and cell centers them */
 .markdown-preview-view.img-grid-contain:not(.no-img-grid)
   .markdown-preview-section
   p:not(:has(> :not(img, .image-embed, br))):has(
     > .internal-embed
       > .image-captions-figure
       > .image-captions-caption:not([data-caption-text="img"])
-  ):has(> .image-embed ~ .image-embed):not(
-    :has(> :not(.image-embed, br))
-  ):where(:not(.list-cards.markdown-preview-view div > ul *))
-  > * {
-  flex: 1 1 0;
-  min-width: 0;
-  max-width: max-content;
-}
-
-/* Block, not image-grid's flex: a block cell takes its baseline from its first line, which holds the image, while a flex cell would take it from the image's bottom edge. !important beats the .img-grid embed rule above */
-.markdown-preview-view.img-grid-contain:not(.no-img-grid)
-  .markdown-preview-section
-  p:not(:has(> :not(img, .image-embed, br))):has(
-    > .internal-embed
-      > .image-captions-figure
-      > .image-captions-caption:not([data-caption-text="img"])
-  ):has(> .image-embed ~ .image-embed):not(
-    :has(> :not(.image-embed, br))
-  ):where(:not(.list-cards.markdown-preview-view div > ul *))
+  ):has(> :not(.image-embed, br)):where(:not(.hide-captions *))
   > .image-embed:is(
     :nth-child(n + 2 of img, .image-embed),
     :nth-last-child(n + 2 of img, .image-embed)
   ) {
-  display: block !important;
-  align-self: baseline;
-}
+  align-items: center;
 
-/* Inline image with its middle on the line's baseline (offset by half the x-height, equal in every cell, so it cancels out); display guards against a theme making images blocks, which would leave the cell without a line */
-.markdown-preview-view.img-grid-contain:not(.no-img-grid)
-  .markdown-preview-section
-  p:not(:has(> :not(img, .image-embed, br))):has(
-    > .internal-embed
-      > .image-captions-figure
-      > .image-captions-caption:not([data-caption-text="img"])
-  ):has(> .image-embed ~ .image-embed):not(
-    :has(> :not(.image-embed, br))
-  ):where(:not(.list-cards.markdown-preview-view div > ul *))
-  > .image-embed:is(
-    :nth-child(n + 2 of img, .image-embed),
-    :nth-last-child(n + 2 of img, .image-embed)
-  )
   img {
-  display: inline;
-  vertical-align: middle;
+    align-self: center;
+  }
 }
 
-/* Real-caption figure: block instead of flex column, so the image stays on the cell's first line and the caption follows as a block */
-.markdown-preview-view.img-grid-contain:not(.no-img-grid)
-  .markdown-preview-section
-  p:not(:has(> :not(img, .image-embed, br))):has(
-    > .internal-embed
-      > .image-captions-figure
-      > .image-captions-caption:not([data-caption-text="img"])
-  ):has(> .image-embed ~ .image-embed):not(
-    :has(> :not(.image-embed, br))
-  ):where(:not(.list-cards.markdown-preview-view div > ul *))
-  > .image-embed:is(
-    :nth-child(n + 2 of img, .image-embed),
-    :nth-last-child(n + 2 of img, .image-embed)
-  )
-  > .image-captions-figure:has(
-    > .image-captions-caption:not([data-caption-text="img"])
-  ) {
-  display: block !important;
-}
-
-/* Block overrides the plugin's table-caption, which would build a table inside a block figure; margin replaces the flex gap a block figure no longer has */
-.markdown-preview-view.img-grid-contain:not(.no-img-grid)
-  .markdown-preview-section
-  p:not(:has(> :not(img, .image-embed, br))):has(
-    > .internal-embed
-      > .image-captions-figure
-      > .image-captions-caption:not([data-caption-text="img"])
-  ):has(> .image-embed ~ .image-embed):not(
-    :has(> :not(.image-embed, br))
-  ):where(:not(.list-cards.markdown-preview-view div > ul *))
-  > .image-embed:is(
-    :nth-child(n + 2 of img, .image-embed),
-    :nth-last-child(n + 2 of img, .image-embed)
-  )
-  > .image-captions-figure
-  > .image-captions-caption:not([data-caption-text="img"]) {
-  display: block !important;
-  margin-block-start: var(--image-caption-gap) !important;
-}
-
-/* Contained grid with a real caption that also holds anything but embeds, such as an external image: a bare img has no wrapper to carry a baseline, so the flex row above cannot center it. Each cell centers its image together with its caption as one block instead, which adds no empty space but leaves a captioned short image off the tallest image's middle by half its caption block. Stretched images would center their picture across a captioned cell's caption too, so images keep their own height and the cell centers them */
-.markdown-preview-view.img-grid-contain:not(.no-img-grid)
-  .markdown-preview-section
-  p:not(:has(> :not(img, .image-embed, br))):has(
-    > .internal-embed
-      > .image-captions-figure
-      > .image-captions-caption:not([data-caption-text="img"])
-  ):has(> :not(.image-embed, br))
-  > .image-embed:is(
-    :nth-child(n + 2 of img, .image-embed),
-    :nth-last-child(n + 2 of img, .image-embed)
-  ) {
-  align-items: center !important;
-}
-
-.markdown-preview-view.img-grid-contain:not(.no-img-grid)
-  .markdown-preview-section
-  p:not(:has(> :not(img, .image-embed, br))):has(
-    > .internal-embed
-      > .image-captions-figure
-      > .image-captions-caption:not([data-caption-text="img"])
-  ):has(> :not(.image-embed, br))
-  > .image-embed:is(
-    :nth-child(n + 2 of img, .image-embed),
-    :nth-last-child(n + 2 of img, .image-embed)
-  )
-  img {
-  align-self: center;
-}
-
-/* Image-grid snippet shrinks margins of image rows to its grid gap, which would leave a caption closer to the image below than to its own image; caption gap wins the margin collapse with the next block. !important because image-grid's adjacency selectors outrank any plain selector here */
+/* Image-grid snippet shrinks margins of image rows to its grid gap, which would leave caption closer to image below than to its own image; caption gap wins margin collapse with next block. !important because image-grid's adjacency selectors outrank any plain selector here */
 .markdown-preview-view:not(.no-img-grid)
   .markdown-preview-section
   p:not(:has(> :not(img, .image-embed, br))):has(
     > .internal-embed
       > .image-captions-figure
       > .image-captions-caption:not([data-caption-text="img"])
-  ) {
-  margin-block-end: var(--image-caption-gap) !important;
+  ):where(:not(.hide-captions *)) {
+  margin-block-end: var(--snip-image-caption-gap) !important;
 }
 
-/* Edit view fix */
-.markdown-source-view.mod-cm6.is-live-preview:not(.cm-focused) {
-  padding-bottom: initial !important;
-}
-
-/* Equal-width grid rows (image-grid snippet): Image Captions shrinks a figure to its image, which would hold a lone captioned image at its own width inside a widened row */
+/* Row predicates copied from image-grid.css, including :where(p) > typing inside :has() arguments and its iOS and Android costs noted there: Change both together */
+/* Equal-width grid rows (image-grid snippet): Image Captions shrinks figure to its image, which would hold lone captioned image at its own width inside widened row */
 .markdown-preview-view:not(.no-img-grid)
   .markdown-preview-section
   > .el-p:is(
     :has(
       > p
         > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
+          n + 2 of :where(p) > img,
+          :where(p) > .image-embed
         ):not(:not(img, .image-embed, br) ~ *)
     ):has(
       + .el-p
         > p
         > :is(img, .image-embed):last-child:is(
-          :only-child,
-          :nth-child(n + 2 of img, .image-embed)
+          :where(p) > :only-child,
+          :where(p)
+            > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
         ):not(:not(img, .image-embed, br) ~ *)
     ),
     .el-p:has(
         > p
           > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
+            :where(p) > :only-child,
+            :where(p)
+              > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
           ):not(:not(img, .image-embed, br) ~ *)
       )
       + :has(
         > p
           > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
+            n + 2 of :where(p) > img,
+            :where(p) > .image-embed
           ):not(:not(img, .image-embed, br) ~ *)
       ),
     :has(> p > :is(img, .image-embed):only-child):has(
       + .el-p
         > p
         > :is(img, .image-embed):last-child:nth-child(
-          n + 2 of img,
-          .image-embed
+          n + 2 of :where(p) > img,
+          :where(p) > .image-embed
         ):not(:not(img, .image-embed, br) ~ *)
     ),
     .el-p:has(
         > p
           > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
+            n + 2 of :where(p) > img,
+            :where(p) > .image-embed
           ):not(:not(img, .image-embed, br) ~ *)
       )
       + :has(> p > :is(img, .image-embed):only-child)
@@ -325,10 +233,10 @@ body {
   > p
   > .image-embed:only-child
   > .image-captions-figure {
-  width: 100% !important;
+  width: 100%;
 }
 
-/* Equal-width grid rows, contained grids: a row with a real caption is a flex row whose cells stop at their own width, so it would stay narrow inside a wider grid; inside a multi-row grid its cells grow in proportion to their widths instead. !important beats the flex row's own cell rule, which outranks any selector here */
+/* Equal-width grid rows, contained grids: Row with real caption is flex row whose cells stop at their own width, so it would stay narrow inside wider grid; inside multi-row grid its cells grow in proportion to their widths instead */
 @supports (flex-grow: attr(width type(<number>), 1)) {
   .markdown-preview-view.img-grid-contain:not(.no-img-grid)
     .markdown-preview-section
@@ -336,29 +244,31 @@ body {
       :has(
         > p
           > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
+            n + 2 of :where(p) > img,
+            :where(p) > .image-embed
           ):not(:not(img, .image-embed, br) ~ *)
       ):has(
         + .el-p
           > p
           > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
+            :where(p) > :only-child,
+            :where(p)
+              > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
           ):not(:not(img, .image-embed, br) ~ *)
       ),
       .el-p:has(
           > p
             > :is(img, .image-embed):last-child:is(
-              :only-child,
-              :nth-child(n + 2 of img, .image-embed)
+              :where(p) > :only-child,
+              :where(p)
+                > :nth-child(n + 2 of :where(p) > img, :where(p) > .image-embed)
             ):not(:not(img, .image-embed, br) ~ *)
         )
         + :has(
           > p
             > :is(img, .image-embed):last-child:nth-child(
-              n + 2 of img,
-              .image-embed
+              n + 2 of :where(p) > img,
+              :where(p) > .image-embed
             ):not(:not(img, .image-embed, br) ~ *)
         )
     )
@@ -366,50 +276,15 @@ body {
       > .internal-embed
         > .image-captions-figure
         > .image-captions-caption:not([data-caption-text="img"])
-    ):not(:has(> :not(.image-embed, br), > .image-embed:not([width])))
+    ):not(:has(> :not(.image-embed, br), > .image-embed:not([width]))):where(
+      :not(.hide-captions *)
+    )
     > .image-embed {
-    flex-grow: attr(width type(<number>), 1) !important;
-    max-width: none !important;
-  }
-  .markdown-preview-view.img-grid-contain:not(.no-img-grid)
-    .markdown-preview-section
-    > .el-p:is(
-      :has(
-        > p
-          > :is(img, .image-embed):last-child:nth-child(
-            n + 2 of img,
-            .image-embed
-          ):not(:not(img, .image-embed, br) ~ *)
-      ):has(
-        + .el-p
-          > p
-          > :is(img, .image-embed):last-child:is(
-            :only-child,
-            :nth-child(n + 2 of img, .image-embed)
-          ):not(:not(img, .image-embed, br) ~ *)
-      ),
-      .el-p:has(
-          > p
-            > :is(img, .image-embed):last-child:is(
-              :only-child,
-              :nth-child(n + 2 of img, .image-embed)
-            ):not(:not(img, .image-embed, br) ~ *)
-        )
-        + :has(
-          > p
-            > :is(img, .image-embed):last-child:nth-child(
-              n + 2 of img,
-              .image-embed
-            ):not(:not(img, .image-embed, br) ~ *)
-        )
-    )
-    > p:has(
-      > .internal-embed
-        > .image-captions-figure
-        > .image-captions-caption:not([data-caption-text="img"])
-    ):not(:has(> :not(.image-embed, br), > .image-embed:not([width])))
-    > .image-embed
+    flex-grow: attr(width type(<number>), 1);
+    max-width: none;
+
     > .image-captions-figure {
-    width: 100% !important;
+      width: 100%;
+    }
   }
 }

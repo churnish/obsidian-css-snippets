@@ -3,8 +3,21 @@
 /* Source: https://github.com/churnish/obsidian-css-snippets */
 
 /* Excludes view types that must not be capped: Dynamic Views Grid and Masonry and Maps ship their own embed height control, so capping them here would fight their setting and double their fade; Kanban scrolls its columns internally, so outer cap and horizontal fade fight board */
-/* Fade opacity driven by --bases-fade-top/--bases-fade-bottom, written per scroll event by Templater startup script (see startup-bases-embed-scroll-fade.md), NOT by CSS scroll-driven animations */
+/* Fade opacity driven by --bases-fade-top/--bases-fade-bottom, written per scroll event by Templater startup script bases-embed-scroll-fade.md, not published in this repo, NOT by CSS scroll-driven animations */
 /* animation-timeline/scroll-timeline on .bases-view, or on any ancestor of position: absolute card, breaks card rendering outright on Chromium AND WebKit when present from initial page load. Hosting timeline elsewhere keeps cards, but positioned pseudo-elements then never paint on WebKit/iOS despite computing correct opacity, across three separate CSS-only redesigns. Plain JS scroll listener sidesteps both failure modes */
+
+/* Registered non-inherited so each script write restyles only scroller and its two fade strips, not every row and card mounted inside it; strips take value through explicit inherit below. Engine without @property falls back to ordinary inheritance */
+@property --bases-fade-top {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --bases-fade-bottom {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
 
 .bases-embed
   > .bases-view:not(
@@ -15,6 +28,7 @@
   ) {
   max-height: 60vh;
   overflow-y: auto;
+  --snip-bases-fade-height: 28px;
 
   /* Re-point core variables rather than overriding padding-block and border-block with !important: sticky top/bottom resolve against PADDING edge, so core padding would leave strip of content visible past fade, and its hairline border (0.33px at iOS Retina scale) sits outside that edge again; blunt padding/border override also strips embedded Cards view padding and deletes embedded Table borders, which these variables leave intact everywhere fade is not drawn */
   --bases-embed-padding: 0 1px;
@@ -35,7 +49,7 @@
     position: sticky;
     /* Above resting cards (z-index 1), below stuck group heading (20/24), which as opaque chrome should occlude fade */
     z-index: 2;
-    height: 28px;
+    height: var(--snip-bases-fade-height);
     /* Without this, strips swallow clicks on rows beneath */
     pointer-events: none;
     /* No transition: script writes new value every scroll event, so one would only lag behind actual scroll position */
@@ -44,7 +58,8 @@
   &::before {
     /* Plain zero, never negative offset: --bases-embed-padding can resolve as two-value shorthand, which makes calc(-1 * var(...)) invalid and silently drops sticky offset, so strip scrolls with content */
     top: 0;
-    margin-bottom: -28px;
+    margin-bottom: calc(-1 * var(--snip-bases-fade-height));
+    --bases-fade-top: inherit;
     opacity: var(--bases-fade-top, 0);
     background: linear-gradient(
       to bottom,
@@ -53,11 +68,17 @@
     );
   }
 
+  /* Table keeps bottom fade only: its sticky column header already marks top edge, and stacks above strip (z-index 5) anyway. Strip-base notes keep top fade, since bases-helper-stripped.css hides header there */
+  &[data-view-type="table"]:not(.strip-base *)::before {
+    display: none;
+  }
+
   /* Guarded on :not(.is-being-dragged-over) because app.css paints Obsidian own drop tint on .bases-view.is-being-dragged-over::after, and element has only one ::after: without guard this gradient outranks tint and embed silently stops showing any drop affordance */
   /* Bottom fade therefore absent for length of drag, which snippet cannot avoid: reclaiming it would need real element appended to scroller */
   &:not(.is-being-dragged-over)::after {
     bottom: 0;
-    margin-top: -28px;
+    margin-top: calc(-1 * var(--snip-bases-fade-height));
+    --bases-fade-bottom: inherit;
     opacity: var(--bases-fade-bottom, 0);
     background: linear-gradient(to top, var(--background-primary), transparent);
   }

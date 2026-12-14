@@ -4,32 +4,39 @@
 
 .nav-file-tag {
   order: -1;
-  margin-inline-start: 0 !important;
-  margin-inline-end: var(--size-2-2) !important;
-  background-color: var(--background-modifier-border) !important;
-  color: var(--text-muted) !important;
+  margin-inline-start: 0;
+  margin-inline-end: var(--size-2-2);
+  --nav-tag-background: var(--background-modifier-border);
+  --nav-tag-color: var(--text-muted);
+  --nav-tag-color-hover: var(--text-muted);
+  --nav-tag-color-active: var(--text-muted);
 }
 
-/* Selected or hovered file: badge background matches sidebar background instead of the selection/hover tint, for readability */
+/* Selected or hovered file: badge background matches sidebar background instead of selection/hover tint, for readability */
 .tree-item-self.is-active .nav-file-tag,
 .tree-item-self.is-selected .nav-file-tag,
 .tree-item-self:hover .nav-file-tag {
-  background-color: var(--background-secondary) !important;
+  --nav-tag-background: var(--background-secondary);
 }
 
-/* Canvas/Base/PDF badges: replace text with an icon glyph instead of the plain text pill used for other extensions */
-/* No JS stamping needed here (unlike Quick Switcher++'s equivalent rule): the file explorer already carries the file path as data-path on .tree-item-self, so the extension is selectable directly via attribute selector */
-/* Reuses --badge-icon-canvas/--badge-icon-base/--badge-icon-pdf, defined at :root in file-type-icons.css, so all three plugins draw from one icon source */
-/* Sized/colored to match this pane's own tree-item icons (e.g. bookmarks pane's file icon): app.css scopes .tree-item-self .tree-item-icon .svg-icon to --icon-xs/--icon-color, distinct from the generic --icon-size/--icon-color pairing used elsewhere */
+/* Dragged file: badge text stays muted, since native drag rule sets color: var(--text-normal) directly rather than through --nav-tag-* variables */
+.tree-item-self.is-being-dragged .nav-file-tag {
+  color: var(--text-muted);
+}
+
+/* Canvas/Base/PDF badges: Replace text with icon glyph instead of plain text pill used for other extensions */
+/* No JS stamping needed here (unlike Quick Switcher++'s equivalent rule): file explorer already carries file path as data-path on .tree-item-self, so extension selectable directly via attribute selector */
+/* Reuses --snip-badge-icon-canvas/--snip-badge-icon-base/--snip-badge-icon-pdf, defined at :root in file-type-icons.css, so all three plugins draw from one icon source */
+/* Sized/colored to match this pane's own tree-item icons (e.g., Bookmarks pane's file icon): app.css scopes .tree-item-self .tree-item-icon .svg-icon to --icon-xs/--icon-color, distinct from generic --icon-size/--icon-color pairing used elsewhere */
 .tree-item-self[data-path$=".canvas" i] .nav-file-tag,
 .tree-item-self[data-path$=".base" i] .nav-file-tag,
 .tree-item-self[data-path$=".pdf" i] .nav-file-tag {
-  color: transparent !important;
+  color: transparent;
   font-size: 0;
   width: var(--icon-xs);
   height: var(--icon-xs);
   padding: 0;
-  background-color: transparent !important;
+  background-color: transparent;
 
   &::before {
     content: "";
@@ -44,13 +51,13 @@
 }
 
 .tree-item-self[data-path$=".canvas" i] .nav-file-tag::before {
-  mask-image: var(--badge-icon-canvas);
+  mask-image: var(--snip-badge-icon-canvas);
 }
 
 .tree-item-self[data-path$=".base" i] .nav-file-tag::before {
-  mask-image: var(--badge-icon-base);
+  mask-image: var(--snip-badge-icon-base);
 }
 
 .tree-item-self[data-path$=".pdf" i] .nav-file-tag::before {
-  mask-image: var(--badge-icon-pdf);
+  mask-image: var(--snip-badge-icon-pdf);
 }
